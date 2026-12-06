@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yul · test cadre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f5f1e8; --ink: #141016; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Space Grotesk", system-ui, sans-serif; }
+  .frame { width: 100%; }
+  main { max-width: 1100px; margin-inline: auto; width: 100%; }
+
+  /* Top jaw: sticky */
+  header { position: sticky; top: -200px; z-index: 2;  /* scrolls 200px, then sticks */ }
+  header img { display: block; width: calc(100% - 40px); height: auto; margin-inline: auto; }
+  /* Opaque paper block behind the top band of the face (12%-87% wide, top 42%) so nothing shows through when the jaws close */
+  header::before { content: ""; position: absolute; z-index: -1; top: 0; height: 42%;
+    left: calc(20px + .12 * (100% - 40px)); width: calc(.75 * (100% - 40px)); background: var(--paper); }
+
+
+  main { padding: 2rem clamp(1rem, 4vw, 4rem) 4rem; }
+  h1, h2 { font-family: "Pirata One", serif; font-weight: 400; line-height: 1; }
+  h1 { font-size: clamp(3rem, 9vw, 6.5rem); text-align: center; margin-bottom: .3em; }
+  h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 2.5rem 0 1rem; }
+  .lead { text-align: center; max-width: 52ch; margin: 0 auto; font-size: 1.15rem; }
+  p { max-width: 64ch; margin-bottom: 1em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 40%), 1fr)); gap: 12px; }
+  .grid div { aspect-ratio: 4/5; border: 2px solid var(--ink); border-radius: 6px;
+    background: repeating-linear-gradient(45deg, transparent 0 10px, #1410160d 10px 20px);
+    display: grid; place-items: center; font-weight: 600; }
+  .cta { display: inline-block; margin-top: 1.5rem; padding: .9em 1.6em; border: 2px solid var(--ink);
+    border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
+  .center { text-align: center; margin-inline: auto; }
+
+  /* Bottom jaw */
+  footer img { display: block; width: 100%; height: auto; margin-top: -2vw; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header id="top"><img src="img/header.webp" alt="Mâchoire supérieure du tigre"></header>
+
+  <div>
+    <main>
+      <h1>Yul</h1>
+      <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p class="center"><a class="cta" href="#">Discussion de projet</a></p>
+
+      <h2>Flash</h2>
+      <div class="grid"><div>01</div><div>02</div><div>03</div><div>04</div><div>05</div><div>06</div></div>
+
+      <h2>À propos</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.</p>
+      <p>Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.</p>
+
+      <h2>Réalisations</h2>
+      <div class="grid"><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div><div>G</div><div>H</div></div>
+
+      <h2>Infos</h2>
+      <p>Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem at dolor. Maecenas mattis. Sed convallis tristique sem.</p>
+      <p>Proin ut ligula vel nunc egestas porttitor. Morbi lectus risus, iaculis vel, suscipit quis, luctus non, massa. Fusce ac turpis quis ligula lacinia aliquet. Mauris ipsum.</p>
+      <p class="center"><a class="cta" href="#">Discussion de projet</a></p>
+    </main>
+  </div>
+
+  <footer>
+    <img src="img/footer.webp" alt="Mâchoire inférieure du tigre">
+  </footer>
+</div>
+<script>
+  // Last 200px of scroll: the face drops back down in step with the footer, jaws meet at the very end
+  const head = document.querySelector('header');
+  const close = () => {
+    const left = document.documentElement.scrollHeight - innerHeight - scrollY;
+    head.style.transform = `translateY(${Math.max(0, 200 - left)}px)`;
+  };
+  addEventListener('scroll', close, { passive: true }); addEventListener('resize', close); close();
+</script>
+</body>
+</html>
