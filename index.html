@@ -23,6 +23,7 @@
   /* Opaque paper block behind the top band of the face (2%-98% wide, top 70% minus 105px) so nothing shows through when the jaws close */
   header::before { content: ""; position: absolute; z-index: -1; top: 0; height: calc(70% - 105px);
     left: calc(20px + .02 * (100% - 40px)); width: calc(.96 * (100% - 40px)); background: var(--paper); }
+  @media (max-width: 599px) { header::before { height: 70%; left: 0; width: 100%; } }  /* phone: face is ~100px tall, block down to above the fangs */
 
 
   main { padding: 2rem clamp(1rem, 4vw, 4rem) 4rem; }
