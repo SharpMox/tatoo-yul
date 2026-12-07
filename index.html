@@ -20,9 +20,9 @@
   @media (max-width: 1099px) { header { --lift: calc((100vw - 40px) * .13); } }
   @media (max-width: 599px)  { header { --lift: 0px; } }
   header img { display: block; width: calc(100% - 40px); height: auto; margin-inline: auto; }
-  /* Opaque paper block behind the top band of the face (12%-87% wide, top 42%) so nothing shows through when the jaws close */
-  header::before { content: ""; position: absolute; z-index: -1; top: 0; height: 42%;
-    left: calc(20px + .12 * (100% - 40px)); width: calc(.75 * (100% - 40px)); background: var(--paper); }
+  /* Opaque paper block behind the top band of the face (2%-98% wide, top 70%, down to just above the fangs) so nothing shows through when the jaws close */
+  header::before { content: ""; position: absolute; z-index: -1; top: 0; height: 70%;
+    left: calc(20px + .02 * (100% - 40px)); width: calc(.96 * (100% - 40px)); background: var(--paper); }
 
 
   main { padding: 2rem clamp(1rem, 4vw, 4rem) 4rem; }
