@@ -14,7 +14,11 @@
   main { max-width: 1100px; margin-inline: auto; width: 100%; }
 
   /* Top jaw: sticky */
-  header { position: sticky; top: -200px; z-index: 2;  /* scrolls 200px, then sticks */ }
+  /* How far the header scrolls before it sticks (--lift). Desktop: 200px. Tablet: ~45% of the face's height.
+     Phone: 0, the face is only ~100px tall so it stays whole. */
+  header { --lift: 200px; position: sticky; top: calc(-1 * var(--lift)); z-index: 2; }
+  @media (max-width: 1099px) { header { --lift: calc((100vw - 40px) * .13); } }
+  @media (max-width: 599px)  { header { --lift: 0px; } }
   header img { display: block; width: calc(100% - 40px); height: auto; margin-inline: auto; }
   /* Opaque paper block behind the top band of the face (12%-87% wide, top 42%) so nothing shows through when the jaws close */
   header::before { content: ""; position: absolute; z-index: -1; top: 0; height: 42%;
@@ -75,7 +79,8 @@
   const head = document.querySelector('header');
   const close = () => {
     const left = document.documentElement.scrollHeight - innerHeight - scrollY;
-    head.style.transform = `translateY(${Math.max(0, 200 - left)}px)`;
+    const lift = -parseFloat(getComputedStyle(head).top) || 0;
+    head.style.transform = `translateY(${Math.max(0, lift - left)}px)`;
   };
   addEventListener('scroll', close, { passive: true }); addEventListener('resize', close); close();
 </script>
