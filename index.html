@@ -14,11 +14,9 @@
   main { max-width: 1100px; margin-inline: auto; width: 100%; }
 
   /* Top jaw: sticky */
-  /* How far the header scrolls before it sticks (--lift). Desktop: 200px. Tablet: ~45% of the face's height.
-     Phone: 0, the face is only ~100px tall so it stays whole. */
-  header { --lift: 200px; position: sticky; top: calc(-1 * var(--lift)); z-index: 2; }
-  @media (max-width: 1099px) { header { --lift: calc((100vw - 40px) * .13); } }
-  @media (max-width: 599px)  { header { --lift: 0px; } }
+  /* How far the header scrolls before it sticks (--lift), set in JS: the face is cut right at the star's
+     horizontal branches at every width. Phone (<600px): 0, the whole face stays. */
+  header { --lift: 0px; position: sticky; top: calc(-1 * var(--lift)); z-index: 2; }
   header img { display: block; width: calc(100% - 40px); height: auto; margin-inline: auto; }
   /* Opaque paper block behind the top band of the face (2%-98% wide, top 70% minus 105px) so nothing shows through when the jaws close */
   header::before { content: ""; position: absolute; z-index: -1; top: 0; height: calc(70% - 105px);
@@ -76,14 +74,21 @@
   </footer>
 </div>
 <script>
-  // Last 200px of scroll: the face drops back down in step with the footer, jaws meet at the very end
+  // Last --lift px of scroll: the face drops back down in step with the footer, jaws meet at the very end
   const head = document.querySelector('header');
+  const STAR = 250 / 708;  // just above the star's horizontal branches (row 258 of 708), so the branches stay visible
+  const setLift = () => {
+    const h = head.querySelector('img').getBoundingClientRect().height;
+    head.style.setProperty('--lift', innerWidth < 600 ? '0px' : `${Math.round(h * STAR)}px`);
+    close();
+  };
   const close = () => {
     const left = document.documentElement.scrollHeight - innerHeight - scrollY;
     const lift = -parseFloat(getComputedStyle(head).top) || 0;
     head.style.transform = `translateY(${Math.max(0, lift - left)}px)`;
   };
-  addEventListener('scroll', close, { passive: true }); addEventListener('resize', close); close();
+  addEventListener('scroll', close, { passive: true }); addEventListener('resize', setLift);
+  head.querySelector('img').decode().then(setLift, setLift); setLift();
 </script>
 </body>
 </html>
