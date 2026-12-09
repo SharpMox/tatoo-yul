@@ -33,7 +33,8 @@
   footer::before, #entry .mouth::after { content: ""; position: absolute; z-index: -1; left: 0; bottom: 0;
     width: 100%; height: calc(100vw * 756 / 2400); background: var(--paper);
     -webkit-mask: url(img/footer-fill.png) 0 0 / 100% 100%; mask: url(img/footer-fill.png) 0 0 / 100% 100%; }
-  #entry .mouth::before, #entry .mouth::after { z-index: 0; }
+  #entry .mouth::before, #entry .mouth::after { z-index: 0; transition: transform .9s cubic-bezier(.7,0,.2,1); }
+  #entry .mouth::before { transform: translateY(var(--top-dy, 0px)); }  /* bands travel with their jaw on opening */
   #entry .bot { z-index: 1; }
 
 
@@ -82,10 +83,10 @@
   #entry.open { pointer-events: none; }
   #entry.open::before { opacity: 0; }
   #entry.open button img { animation: none; transform: scale(1.4); opacity: 0; }
-  #entry.open .bot { transform: translateY(100vh); }
+  #entry.open .bot, #entry.open .mouth::after { transform: translateY(100vh); }
   @media (prefers-reduced-motion: reduce) {
     #entry button img { animation: none; }
-    #entry::before, #entry .mouth > img, #entry button img { transition-duration: .01s; transition-delay: 0s; }
+    #entry::before, #entry .mouth > img, #entry .mouth::before, #entry .mouth::after, #entry button img { transition-duration: .01s; transition-delay: 0s; }
   }
 
   /* ===== Background experiment (test only): ?bg=<id>, picker bottom right =====
@@ -177,6 +178,7 @@
     const top = entry.querySelector('.top'), a = top.getBoundingClientRect();
     const b = document.querySelector('header img').getBoundingClientRect();  // the page header right underneath
     top.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width})`;
+    entry.querySelector('.mouth').style.setProperty('--top-dy', `${b.top - a.top}px`);
     entry.classList.add('open');
     document.documentElement.classList.remove('intro');
     setTimeout(() => { document.documentElement.classList.remove('entering'); entry.remove(); }, 1250);
