@@ -41,9 +41,9 @@
   main { padding: 2rem clamp(1rem, 4vw, 4rem) 4rem; }
   /* Left nav column between the jaws; sticks just under the visible part of the header (--head-h, set in JS) */
   /* full width so the nav sits at the screen edge (20px, the jaws' gutter); pages keep a readable column */
-  main.layout { max-width: none; padding-left: 20px; display: grid; grid-template-columns: 11rem minmax(0, 1fr);
-    gap: clamp(1rem, 4vw, 3rem); align-items: start; }
-  .pages { max-width: 1000px; }
+  main.layout { max-width: none; padding-inline: 20px; display: grid; grid-template-columns: 11rem minmax(0, 1fr) 11rem;
+    gap: clamp(1rem, 4vw, 3rem); align-items: start; }  /* empty third column mirrors the nav: content centred on screen */
+  .pages { max-width: 1000px; width: 100%; margin-inline: auto; }
   .side { position: sticky; top: calc(var(--head-h, 0px) + 1rem); display: flex; flex-direction: column; gap: .35rem;
     font: 400 1.7rem/1.1 "Pirata One", serif; }
   .side a { color: inherit; text-decoration: none; }
@@ -55,7 +55,7 @@
   .page > h1:first-child { text-align: left; }
   .page .lead { text-align: left; margin: 0; }
   .page a:not(.cta) { color: inherit; text-underline-offset: .2em; }
-  @media (max-width: 599px) { main.layout { grid-template-columns: 1fr; padding-left: clamp(1rem, 4vw, 4rem); }
+  @media (max-width: 599px) { main.layout { grid-template-columns: 1fr; padding-inline: clamp(1rem, 4vw, 4rem); }
     .side { position: static; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem; font-size: 1.4rem; } }
   h1, h2 { font-family: "Pirata One", serif; font-weight: 400; line-height: 1; }
   h1 { font-size: clamp(3rem, 9vw, 6.5rem); text-align: center; margin-bottom: .3em; }
