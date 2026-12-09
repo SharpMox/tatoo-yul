@@ -123,6 +123,11 @@
   [data-bg^="paper-"] { --base: #fff; --veil: #ffffff66; --bgs: auto, cover; }
   [data-bg="paper-texture"] { --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-texture.webp); }
   [data-bg="paper-ribbed"] { --bgs: auto, 1024px; --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-ribbed.webp); }
+  /* 3: ribbed paper in the tiger's beige (veil too), 4: ribbed paper with the tiger turned white */
+  [data-bg="paper-ribbed-beige"] { --base: var(--paper); --veil: #f5f1e866; --bgs: auto, 1024px;
+    --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-ribbed-beige.webp); }
+  [data-bg="paper-ribbed-white"] { --paper: #fff; --bgs: auto, 1024px; --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-ribbed.webp); }
+  [data-bg="paper-ribbed-white"] :is(header img, footer img, #entry .top, #entry .bot) { filter: saturate(0) brightness(1.06); }
 
   #bgx { position: fixed; right: 12px; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 10px;
     padding: 8px 10px 8px 12px; border-radius: 999px; background: #141016e6; color: #f5f1e8;
@@ -155,7 +160,7 @@
            a bare visit. Stubs: placeholder content to be replaced. -->
       <nav class="side" aria-label="Navigation">
         <a href="#gallery">Gallery</a>
-        <a href="#tattoo">Tattoo designs</a>
+        <a href="#tattoo">Tattoo</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
         <span class="soon" aria-disabled="true">Shop <small>soon</small></span>
@@ -258,7 +263,8 @@
   // Background experiment: buttons pick the background, kept in the URL
   {
     const root = document.documentElement, q = new URLSearchParams(location.search);
-    const opts = [['plain', 'Uni'], ['paper-texture', 'Texture'], ['paper-ribbed', 'Papier vergé']];
+    const opts = [['plain', 'Uni'], ['paper-texture', 'Texture'], ['paper-ribbed', 'Papier vergé'],
+      ['paper-ribbed-beige', 'Papier vergé beige'], ['paper-ribbed-white', 'Papier vergé, tigre blanc']];
     let bg = opts.some(o => o[0] === q.get('bg')) ? q.get('bg') : 'plain';
     const n = document.querySelector('#bgx .n');
     opts.forEach(([id, t], i) => n.insertAdjacentHTML('beforeend', `<button type="button" data-id="${id}" title="${t}">${i}</button>`));
