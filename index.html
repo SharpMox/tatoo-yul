@@ -66,6 +66,10 @@
   .grid div { aspect-ratio: 4/5; border: 2px solid var(--ink); border-radius: 6px;
     background: repeating-linear-gradient(45deg, transparent 0 10px, #1410160d 10px 20px);
     display: grid; place-items: center; font-weight: 600; }
+  /* temporary pictures from Yul's Instagram (img/ig/) until the real files arrive */
+  .grid img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; background: #fff;
+    border: 2px solid var(--ink); border-radius: 6px; }
+  .grid img.wide { grid-column: span 2; aspect-ratio: auto; height: 100%; object-fit: contain; }
   .cta { display: inline-block; margin-top: 1.5rem; padding: .9em 1.6em; border: 2px solid var(--ink);
     border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
   .center { text-align: center; margin-inline: auto; }
@@ -165,9 +169,9 @@
           <p class="lead">Artist in Paris. Drawings, books and tattoo designs.</p>
           <h2>Art book</h2>
           <p>A few copies of the art book are still available. To order one, write via Instagram DM or <a href="mailto:pelykhyul@gmail.com">pelykhyul@gmail.com</a>.</p>
-          <div class="grid"><div>Art book</div><div>Pages</div><div>Prints</div></div>
+          <div class="grid"><img src="img/ig/book-1.webp" alt="Art book cover" loading="lazy"><img src="img/ig/book-2.webp" alt="Art book and prints" loading="lazy"></div>
           <h2>Drawings</h2>
-          <div class="grid"><div>01</div><div>02</div><div>03</div><div>04</div><div>05</div><div>06</div><div>07</div><div>08</div></div>
+          <div class="grid"><img src="img/ig/drawing-1.webp" alt="Drawing: face in the waves" loading="lazy" class="wide"><img src="img/ig/design-4.webp" alt="Drawing: winged tiger" loading="lazy"><img src="img/ig/design-5.webp" alt="Drawing: tigers" loading="lazy"></div>
         </section>
         <section class="page" data-page="tattoo">
           <h1>Tattoo designs</h1>
@@ -175,11 +179,11 @@
           <p>Booking for designs is open for December, January and February, at <a href="https://www.legaminadixdoigts.com" target="_blank" rel="noopener">Le Gamin à Dix Doigts</a>, Paris 11e.</p>
           <p><a class="cta" href="mailto:pelykhyul@gmail.com?subject=Design%20booking">Book a design</a></p>
           <h2>Available designs</h2>
-          <div class="grid"><div>01</div><div>02</div><div>03</div><div>04</div><div>05</div><div>06</div></div>
+          <div class="grid"><img src="img/ig/design-1.webp" alt="Available design 1" loading="lazy"><img src="img/ig/design-2.webp" alt="Available design 2" loading="lazy"><img src="img/ig/design-3.webp" alt="Available design 3" loading="lazy"><img src="img/ig/design-4.webp" alt="Available design 4" loading="lazy"><img src="img/ig/design-5.webp" alt="Available design 5" loading="lazy"><img src="img/ig/design-6.webp" alt="Available design 6" loading="lazy"><img src="img/ig/design-7.webp" alt="Available design 7" loading="lazy"></div>
           <h2>Birds</h2>
           <div class="grid"><div>01</div><div>02</div><div>03</div></div>
           <h2>Healed</h2>
-          <div class="grid"><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div></div>
+          <div class="grid"><img src="img/ig/healed-1.webp" alt="Healed tattoo 1" loading="lazy"><img src="img/ig/healed-2.webp" alt="Healed tattoo 2" loading="lazy"><img src="img/ig/healed-3.webp" alt="Healed tattoo 3" loading="lazy"><img src="img/ig/healed-4.webp" alt="Healed tattoo 4" loading="lazy"><img src="img/ig/healed-5.webp" alt="Healed tattoo 5" loading="lazy"><img src="img/ig/healed-6.webp" alt="Healed tattoo 6" loading="lazy"></div>
         </section>
         <section class="page" data-page="about">
           <h1>About</h1>
