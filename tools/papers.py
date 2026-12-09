@@ -1,6 +1,6 @@
 """Whiten paper scans for the background test: greyscale, paper tone -> white, marks kept as soft grey.
 Usage: python3 tools/papers.py <src> <out-name> [crop 0-1] [contrast]   -> img/paper-<out-name>.webp
-Source: ambientCG Paper004 (CC0) -> paper-ribbed. paper-ribbed-beige = paper-ribbed x the tiger beige #f5f1e8.
+Source: ambientCG Paper004 (CC0) -> paper-ribbed.
 img/paper-texture.webp is not from this script: it is the hand-drawn dark texture ("Background .JPG"),
 colour-flipped to white with grey lines (255 - level * 170) and saved at 1600px."""
 import sys

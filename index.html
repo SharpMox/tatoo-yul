@@ -122,10 +122,7 @@
      ribbed tiles seamlessly; paper-texture (a hand-drawn texture, colour-flipped and whitened) covers the screen. */
   [data-bg^="paper-"] { --base: #fff; --veil: #ffffff66; --bgs: auto, cover; }
   [data-bg="paper-texture"] { --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-texture.webp); }
-  [data-bg="paper-ribbed"] { --bgs: auto, 1024px; --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-ribbed.webp); }
-  /* 3: ribbed paper in the tiger's beige (veil too), 4: ribbed paper with the tiger turned white */
-  [data-bg="paper-ribbed-beige"] { --base: var(--paper); --veil: #f5f1e866; --bgs: auto, 1024px;
-    --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-ribbed-beige.webp); }
+  /* ribbed paper with the tiger (jaws and bands) turned white to match it */
   [data-bg="paper-ribbed-white"] { --paper: #fff; --bgs: auto, 1024px; --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-ribbed.webp); }
   [data-bg="paper-ribbed-white"] :is(header img, footer img, #entry .top, #entry .bot) { filter: saturate(0) brightness(1.06); }
 
@@ -263,8 +260,7 @@
   // Background experiment: buttons pick the background, kept in the URL
   {
     const root = document.documentElement, q = new URLSearchParams(location.search);
-    const opts = [['plain', 'Uni'], ['paper-texture', 'Texture'], ['paper-ribbed', 'Papier vergé'],
-      ['paper-ribbed-beige', 'Papier vergé beige'], ['paper-ribbed-white', 'Papier vergé, tigre blanc']];
+    const opts = [['plain', 'Uni'], ['paper-texture', 'Texture'], ['paper-ribbed-white', 'Papier vergé, tigre blanc']];
     let bg = opts.some(o => o[0] === q.get('bg')) ? q.get('bg') : 'plain';
     const n = document.querySelector('#bgx .n');
     opts.forEach(([id, t], i) => n.insertAdjacentHTML('beforeend', `<button type="button" data-id="${id}" title="${t}">${i}</button>`));
