@@ -18,10 +18,23 @@
      horizontal branches at every width. Phone (<600px): 0, the whole face stays. */
   header { --lift: 0px; position: sticky; top: calc(-1 * var(--lift)); z-index: 2; }
   header img { display: block; width: calc(100% - 40px); height: auto; margin-inline: auto; }
-  /* Opaque paper block behind the top band of the face (2%-98% wide, top 70% minus 105px) so nothing shows through when the jaws close */
-  header::before { content: ""; position: absolute; z-index: -1; top: 0; height: calc(70% - 105px);
-    left: calc(20px + .02 * (100% - 40px)); width: calc(.96 * (100% - 40px)); background: var(--paper); }
-  @media (max-width: 599px) { header img { width: 100%; } header::before { height: calc(70% - 35px); left: 0; width: 100%; } }  /* phone: no side gutter; block full width, ~37px tall */
+  @media (max-width: 599px) { header img { width: 100%; } }  /* phone: no side gutter */
+  /* Blocking bands: flat paper under the jaws, from the jaw's outline to the screen edges (above the upper jaw,
+     below the lower jaw), so content and background never show around the face. Shapes: img/*-fill.png
+     (tools/header_fill.py). The top band covers the 20px gutters with strips at the outline's edge height. */
+  header::before, #entry .mouth::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0;
+    width: 100%; height: calc((100vw - 40px) * 708 / 2400); background: var(--paper);
+    --m: url(img/header-fill.png) 20px 0 / calc(100% - 40px) 100% no-repeat,
+      linear-gradient(#000 0 0) 0 0 / 20px 69% no-repeat, linear-gradient(#000 0 0) 100% 0 / 20px 69% no-repeat;
+    -webkit-mask: var(--m); mask: var(--m); }
+  @media (max-width: 599px) { header::before, #entry .mouth::before {
+    height: calc(100vw * 708 / 2400); --m: url(img/header-fill.png) 0 0 / 100% 100% no-repeat; } }
+  footer { position: relative; }
+  footer::before, #entry .mouth::after { content: ""; position: absolute; z-index: -1; left: 0; bottom: 0;
+    width: 100%; height: calc(100vw * 756 / 2400); background: var(--paper);
+    -webkit-mask: url(img/footer-fill.png) 0 0 / 100% 100%; mask: url(img/footer-fill.png) 0 0 / 100% 100%; }
+  #entry .mouth::before, #entry .mouth::after { z-index: 0; }
+  #entry .bot { z-index: 1; }
 
 
   main { padding: 2rem clamp(1rem, 4vw, 4rem) 4rem; }
