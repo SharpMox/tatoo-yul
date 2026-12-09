@@ -68,10 +68,11 @@
     display: grid; place-items: center; font-weight: 600; }
   /* Pictures: justified rows. Each keeps its own proportions (--r = width/height, written in the HTML) and is
      never cropped; every row fills the width at one height (~320px, 170px on phone); the last row isn't
-     stretched. Temporary pictures from Yul's Instagram (img/ig/) until the real files arrive. */
-  .photos { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 1rem; }
+     stretched. Temporary pictures from Yul's Instagram (img/ig/) until the real files arrive.
+     When a picture file changes, bump its ?v= so browsers don't pair the new ratio with a cached old file. */
+  .photos { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; margin-bottom: 1rem; }
   .photos img { display: block; min-width: 0; height: auto; aspect-ratio: var(--r); border-radius: 4px;
-    flex: var(--r) 1 calc(var(--r) * 320px); }
+    flex: var(--r) 1 calc(var(--r) * 320px); object-fit: contain; }  /* contain: never squash, even with a stale file */
   .photos::after { content: ""; flex: 1e4 1 0; }
   @media (max-width: 599px) { .photos { gap: 8px; } .photos img { flex-basis: calc(var(--r) * 170px); } }
   .cta { display: inline-block; margin-top: 1.5rem; padding: .9em 1.6em; border: 2px solid var(--ink);
@@ -175,9 +176,9 @@
           <p class="lead">Artist in Paris. Drawings, books and tattoo designs.</p>
           <h2>Art book</h2>
           <p>A few copies of the art book are still available. To order one, write via Instagram DM or <a href="mailto:pelykhyul@gmail.com">pelykhyul@gmail.com</a>.</p>
-          <div class="photos"><img src="img/ig/book-1.webp" style="--r: 0.740" alt="Art book cover" loading="lazy"><img src="img/ig/book-2.webp" style="--r: 0.740" alt="Art book and prints" loading="lazy"></div>
+          <div class="photos"><img src="img/ig/book-1.webp?v=2" style="--r: 0.740" alt="Art book cover" loading="lazy"><img src="img/ig/book-2.webp?v=2" style="--r: 0.740" alt="Art book and prints" loading="lazy"></div>
           <h2>Drawings</h2>
-          <div class="photos"><img src="img/ig/drawing-1.webp" style="--r: 2.172" alt="Drawing: face in the waves" loading="lazy"><img src="img/ig/design-4.webp" style="--r: 0.854" alt="Drawing: winged tiger" loading="lazy"><img src="img/ig/design-5.webp" style="--r: 0.984" alt="Drawing: tigers" loading="lazy"></div>
+          <div class="photos"><img src="img/ig/drawing-1.webp?v=2" style="--r: 2.172" alt="Drawing: face in the waves" loading="lazy"><img src="img/ig/design-4.webp?v=2" style="--r: 0.854" alt="Drawing: winged tiger" loading="lazy"><img src="img/ig/design-5.webp?v=2" style="--r: 0.984" alt="Drawing: tigers" loading="lazy"></div>
         </section>
         <section class="page" data-page="tattoo">
           <h1>Tattoo designs</h1>
@@ -185,11 +186,11 @@
           <p>Booking for designs is open for December, January and February, at <a href="https://www.legaminadixdoigts.com" target="_blank" rel="noopener">Le Gamin à Dix Doigts</a>, Paris 11e.</p>
           <p><a class="cta" href="mailto:pelykhyul@gmail.com?subject=Design%20booking">Book a design</a></p>
           <h2>Available designs</h2>
-          <div class="photos"><img src="img/ig/design-1.webp" style="--r: 0.701" alt="Available design 1" loading="lazy"><img src="img/ig/design-2.webp" style="--r: 0.993" alt="Available design 2" loading="lazy"><img src="img/ig/design-3.webp" style="--r: 1.101" alt="Available design 3" loading="lazy"><img src="img/ig/design-4.webp" style="--r: 0.854" alt="Available design 4" loading="lazy"><img src="img/ig/design-5.webp" style="--r: 0.984" alt="Available design 5" loading="lazy"><img src="img/ig/design-6.webp" style="--r: 1.102" alt="Available design 6" loading="lazy"><img src="img/ig/design-7.webp" style="--r: 0.914" alt="Available design 7" loading="lazy"></div>
+          <div class="photos"><img src="img/ig/design-1.webp?v=2" style="--r: 0.701" alt="Available design 1" loading="lazy"><img src="img/ig/design-2.webp?v=2" style="--r: 0.993" alt="Available design 2" loading="lazy"><img src="img/ig/design-3.webp?v=2" style="--r: 1.101" alt="Available design 3" loading="lazy"><img src="img/ig/design-4.webp?v=2" style="--r: 0.854" alt="Available design 4" loading="lazy"><img src="img/ig/design-5.webp?v=2" style="--r: 0.984" alt="Available design 5" loading="lazy"><img src="img/ig/design-6.webp?v=2" style="--r: 1.102" alt="Available design 6" loading="lazy"><img src="img/ig/design-7.webp?v=2" style="--r: 0.914" alt="Available design 7" loading="lazy"></div>
           <h2>Birds</h2>
           <div class="grid"><div>01</div><div>02</div><div>03</div></div>
           <h2>Healed</h2>
-          <div class="photos"><img src="img/ig/healed-1.webp" style="--r: 0.754" alt="Healed tattoo 1" loading="lazy"><img src="img/ig/healed-2.webp" style="--r: 0.760" alt="Healed tattoo 2" loading="lazy"><img src="img/ig/healed-3.webp" style="--r: 0.981" alt="Healed tattoo 3" loading="lazy"><img src="img/ig/healed-4.webp" style="--r: 0.982" alt="Healed tattoo 4" loading="lazy"><img src="img/ig/healed-5.webp" style="--r: 0.840" alt="Healed tattoo 5" loading="lazy"><img src="img/ig/healed-6.webp" style="--r: 0.816" alt="Healed tattoo 6" loading="lazy"></div>
+          <div class="photos"><img src="img/ig/healed-1.webp?v=2" style="--r: 0.754" alt="Healed tattoo 1" loading="lazy"><img src="img/ig/healed-2.webp?v=2" style="--r: 0.760" alt="Healed tattoo 2" loading="lazy"><img src="img/ig/healed-3.webp?v=2" style="--r: 0.981" alt="Healed tattoo 3" loading="lazy"><img src="img/ig/healed-4.webp?v=2" style="--r: 0.982" alt="Healed tattoo 4" loading="lazy"><img src="img/ig/healed-5.webp?v=2" style="--r: 0.840" alt="Healed tattoo 5" loading="lazy"><img src="img/ig/healed-6.webp?v=2" style="--r: 0.816" alt="Healed tattoo 6" loading="lazy"></div>
         </section>
         <section class="page" data-page="about">
           <h1>About</h1>
