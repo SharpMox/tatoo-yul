@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yul · test cadre</title>
+<title>Yul</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -39,6 +39,21 @@
 
 
   main { padding: 2rem clamp(1rem, 4vw, 4rem) 4rem; }
+  /* Left nav column between the jaws; sticks just under the visible part of the header (--head-h, set in JS) */
+  .layout { display: grid; grid-template-columns: 11rem 1fr; gap: clamp(1rem, 4vw, 3rem); align-items: start; }
+  .side { position: sticky; top: calc(var(--head-h, 0px) + 1rem); display: flex; flex-direction: column; gap: .35rem;
+    font: 400 1.7rem/1.1 "Pirata One", serif; }
+  .side a { color: inherit; text-decoration: none; }
+  .side a[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
+  .side .soon { opacity: .35; cursor: default; }
+  .side small { font: 600 .7rem "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+  .page:not(.on) { display: none; }
+  .page { min-height: 100vh; }  /* every page scrolls past the jaws' closing zone, else they close over short pages */
+  .page > h1:first-child { text-align: left; }
+  .page .lead { text-align: left; margin: 0; }
+  .page a:not(.cta) { color: inherit; text-underline-offset: .2em; }
+  @media (max-width: 599px) { .layout { grid-template-columns: 1fr; }
+    .side { position: static; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem; font-size: 1.4rem; } }
   h1, h2 { font-family: "Pirata One", serif; font-weight: 400; line-height: 1; }
   h1 { font-size: clamp(3rem, 9vw, 6.5rem); text-align: center; margin-bottom: .3em; }
   h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 2.5rem 0 1rem; }
@@ -128,25 +143,49 @@
   <header id="top"><img src="img/header.webp" alt="Mâchoire supérieure du tigre"></header>
 
   <div>
-    <main>
-      <h1>Yul</h1>
-      <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-      <p class="center"><a class="cta" href="#">Discussion de projet</a></p>
-
-      <h2>Flash</h2>
-      <div class="grid"><div>01</div><div>02</div><div>03</div><div>04</div><div>05</div><div>06</div></div>
-
-      <h2>À propos</h2>
-      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum. Praesent mauris.</p>
-      <p>Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.</p>
-
-      <h2>Réalisations</h2>
-      <div class="grid"><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div><div>G</div><div>H</div></div>
-
-      <h2>Infos</h2>
-      <p>Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem at dolor. Maecenas mattis. Sed convallis tristique sem.</p>
-      <p>Proin ut ligula vel nunc egestas porttitor. Morbi lectus risus, iaculis vel, suscipit quis, luctus non, massa. Fusce ac turpis quis ligula lacinia aliquet. Mauris ipsum.</p>
-      <p class="center"><a class="cta" href="#">Discussion de projet</a></p>
+    <main class="layout">
+      <!-- Pages are sections switched by the URL hash (#gallery is the home page); the entry screen only shows on
+           a bare visit. Stubs: placeholder content to be replaced. -->
+      <nav class="side" aria-label="Navigation">
+        <a href="#gallery">Gallery</a>
+        <a href="#tattoo">Tattoo</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <span class="soon" aria-disabled="true">Shop <small>soon</small></span>
+      </nav>
+      <div class="pages">
+        <section class="page" data-page="gallery">
+          <h1>Yul</h1>
+          <p class="lead">Books and drawings.</p>
+          <h2>Books</h2>
+          <div class="grid"><div>Book 1</div><div>Book 2</div><div>Book 3</div><div>Book 4</div></div>
+          <h2>Drawings</h2>
+          <div class="grid"><div>01</div><div>02</div><div>03</div><div>04</div><div>05</div><div>06</div><div>07</div><div>08</div></div>
+        </section>
+        <section class="page" data-page="tattoo">
+          <h1>Tattoo</h1>
+          <p class="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+          <p class="center"><a class="cta" href="#contact">Discussion de projet</a></p>
+          <h2>Flash</h2>
+          <div class="grid"><div>01</div><div>02</div><div>03</div><div>04</div><div>05</div><div>06</div></div>
+          <h2>Réalisations</h2>
+          <div class="grid"><div>A</div><div>B</div><div>C</div><div>D</div><div>E</div><div>F</div></div>
+        </section>
+        <section class="page" data-page="about">
+          <h1>About</h1>
+          <h2>Bio</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+          <h2>Artist statement</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+          <p>Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla.</p>
+        </section>
+        <section class="page" data-page="contact">
+          <h1>Contact</h1>
+          <p>Instagram: <a href="#">@yul</a><br>Email: <a href="#">hello@example.com</a></p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+          <p><a class="cta" href="#">Discussion de projet</a></p>
+        </section>
+      </div>
     </main>
   </div>
 
@@ -160,7 +199,9 @@
   const STAR = 250 / 708;  // just above the star's horizontal branches (row 258 of 708), so the branches stay visible
   const setLift = () => {
     const h = head.querySelector('img').getBoundingClientRect().height;
-    head.style.setProperty('--lift', innerWidth < 600 ? '0px' : `${Math.round(h * STAR)}px`);
+    const lift = innerWidth < 600 ? 0 : Math.round(h * STAR);
+    head.style.setProperty('--lift', `${lift}px`);
+    document.documentElement.style.setProperty('--head-h', `${Math.round(h - lift)}px`);
     close();
   };
   const close = () => {
@@ -171,9 +212,24 @@
   addEventListener('scroll', close, { passive: true }); addEventListener('resize', setLift);
   head.querySelector('img').decode().then(setLift, setLift); setLift();
 
-  // Entry: top jaw rises to the page header's spot (top of page), bottom jaw drops, then the overlay goes
+  // Pages: the hash picks the section, #gallery by default
+  const pages = [...document.querySelectorAll('.page')];
+  const route = () => {
+    // data-page, not id: an id matching the hash would make the browser jump to the section
+    const id = pages.some(p => '#' + p.dataset.page === location.hash) ? location.hash.slice(1) : 'gallery';
+    pages.forEach(p => p.classList.toggle('on', p.dataset.page === id));
+    document.querySelectorAll('.side a').forEach(a =>
+      a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    scrollTo(0, 0); setLift();
+  };
+  addEventListener('hashchange', route);
+
+  // Entry: top jaw rises to the page header's spot (top of page), bottom jaw drops, then the overlay goes.
+  // Only on a bare visit: a link to a page (#about...) opens straight on it.
   history.scrollRestoration = 'manual'; scrollTo(0, 0);
   const entry = document.getElementById('entry');
+  route();
+  if (location.hash) { entry.remove(); document.documentElement.classList.remove('intro', 'entering'); }
   entry.querySelector('button').addEventListener('click', () => {
     const top = entry.querySelector('.top'), a = top.getBoundingClientRect();
     const b = document.querySelector('header img').getBoundingClientRect();  // the page header right underneath
@@ -194,7 +250,7 @@
     const apply = () => {
       root.dataset.bg = bg;
       n.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === bg));
-      q.set('bg', bg); history.replaceState(null, '', '?' + q);
+      q.set('bg', bg); history.replaceState(null, '', '?' + q + location.hash);
     };
     n.addEventListener('click', e => { if (e.target.dataset.id) { bg = e.target.dataset.id; apply(); } });
     apply();
