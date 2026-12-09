@@ -20,7 +20,7 @@
   header img { display: block; width: calc(100% - 40px); height: auto; margin-inline: auto; }
   /* Opaque paper block behind the top band of the face (2%-98% wide, top 70% minus 105px) so nothing shows through when the jaws close */
   header::before { content: ""; position: absolute; z-index: -1; top: 0; height: calc(70% - 105px);
-    left: calc(20px + .02 * (100% - 40px)); width: calc(.96 * (100% - 40px)); }
+    left: calc(20px + .02 * (100% - 40px)); width: calc(.96 * (100% - 40px)); background: var(--paper); }
   @media (max-width: 599px) { header img { width: 100%; } header::before { height: calc(70% - 35px); left: 0; width: 100%; } }  /* phone: no side gutter; block full width, ~37px tall */
 
 
@@ -76,34 +76,17 @@
   }
 
   /* ===== Background experiment (test only): ?bg=<id>, picker bottom right =====
-     One background, fixed to the screen, painted on the page, the entry and the paper block behind the header,
-     so all three line up seamlessly. --hue sets the accent (picker highlight). */
+     One background, fixed to the screen, painted on the page and the entry so they line up seamlessly. The jaws
+     and the paper block behind the header stay as on plain paper. --hue sets the accent (picker highlight). */
   :root { --hue: 25; --base: var(--paper);
     --a: oklch(74% .2 var(--hue)); --bgi: none; --bgs: auto; }
-  body, #entry::before, header::before { background-color: var(--base); background-image: var(--bgi);
+  body, #entry::before { background-color: var(--base); background-image: var(--bgi);
     background-size: var(--bgs); background-attachment: fixed; background-position: center; }
   /* Papers: real scans whitened (tools/papers.py), under a white veil (--veil) so text stays readable.
      ribbed tiles seamlessly; paper-texture (a hand-drawn texture, colour-flipped and whitened) covers the screen. */
-  [data-bg^="paper-"] { --paper: #fff; --base: #fff; --veil: #ffffff66; --bgs: auto, cover; }
+  [data-bg^="paper-"] { --base: #fff; --veil: #ffffff66; --bgs: auto, cover; }
   [data-bg="paper-texture"] { --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-texture.webp); }
   [data-bg="paper-ribbed"] { --bgs: auto, 1024px; --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-ribbed.webp); }
-  /* Framed (every background but plain): the jaws and the bands that block content behind them are flat
-     --paper (white on papers), never the background. Masks from tools/header_fill.py:
-     header-fill = upper jaw + everything above its outline; footer-fill = lower jaw + everything below its
-     outline. The jaws are the line art (*-ink.webp) over --paper: the regular files' fill is blocky.
-     The top band also covers the 20px gutters, with strips at the outline's edge height (69%). */
-  :is([data-bg]:not([data-bg="plain"])) :is(header img, #entry .top) { content: url(img/header-ink.webp); background: var(--paper);
-    -webkit-mask: url(img/header-fill.png) 0 0 / 100% 100%; mask: url(img/header-fill.png) 0 0 / 100% 100%; }
-  :is([data-bg]:not([data-bg="plain"])) :is(footer img, #entry .bot) { content: url(img/footer-ink.webp); background: var(--paper);
-    -webkit-mask: url(img/footer-fill.png) 0 0 / 100% 100%; mask: url(img/footer-fill.png) 0 0 / 100% 100%; }
-  :is([data-bg]:not([data-bg="plain"])) header::before, :is([data-bg]:not([data-bg="plain"])) #entry .mouth::before { content: ""; position: absolute; z-index: -1;
-    top: 0; left: 0; width: 100%; height: calc((100vw - 40px) * 708 / 2400); background: var(--paper);
-    --m: url(img/header-fill.png) 20px 0 / calc(100% - 40px) 100% no-repeat,
-      linear-gradient(#000 0 0) 0 0 / 20px 69% no-repeat, linear-gradient(#000 0 0) 100% 0 / 20px 69% no-repeat;
-    -webkit-mask: var(--m); mask: var(--m); }
-  :is([data-bg]:not([data-bg="plain"])) #entry .mouth::before { z-index: 0; }
-  @media (max-width: 599px) { :is([data-bg]:not([data-bg="plain"])) header::before, :is([data-bg]:not([data-bg="plain"])) #entry .mouth::before {
-    height: calc(100vw * 708 / 2400); --m: url(img/header-fill.png) 0 0 / 100% 100% no-repeat; } }
 
   #bgx { position: fixed; right: 12px; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 10px;
     padding: 8px 10px 8px 12px; border-radius: 999px; background: #141016e6; color: #f5f1e8;
