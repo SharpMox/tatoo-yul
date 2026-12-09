@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="intro entering">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <style>
   :root { --paper: #f5f1e8; --ink: #141016; }
   * { box-sizing: border-box; margin: 0; }
-  body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Space Grotesk", system-ui, sans-serif; }
+  body { color: var(--ink); font: 400 17px/1.6 "Space Grotesk", system-ui, sans-serif; }
   .frame { width: 100%; }
   main { max-width: 1100px; margin-inline: auto; width: 100%; }
 
@@ -20,7 +20,7 @@
   header img { display: block; width: calc(100% - 40px); height: auto; margin-inline: auto; }
   /* Opaque paper block behind the top band of the face (2%-98% wide, top 70% minus 105px) so nothing shows through when the jaws close */
   header::before { content: ""; position: absolute; z-index: -1; top: 0; height: calc(70% - 105px);
-    left: calc(20px + .02 * (100% - 40px)); width: calc(.96 * (100% - 40px)); background: var(--paper); }
+    left: calc(20px + .02 * (100% - 40px)); width: calc(.96 * (100% - 40px)); }
   @media (max-width: 599px) { header img { width: 100%; } header::before { height: calc(70% - 35px); left: 0; width: 100%; } }  /* phone: no side gutter; block full width, ~37px tall */
 
 
@@ -40,9 +40,93 @@
 
   /* Bottom jaw */
   footer img { display: block; width: 100%; height: auto; margin-top: -2vw; }
+
+  /* Entry: the jaws as a pair, mouth slightly open, star in the gap. Click: top jaw rises to where the page header
+     sits, bottom jaw drops away, paper fades, page is there. */
+  html.intro { overflow: hidden; }
+  html.entering header { visibility: hidden; }  /* the entry jaw stands in for it until it lands */
+  #entry { position: fixed; inset: 0; z-index: 10; }
+  #entry::before { content: ""; position: absolute; inset: 0; transition: opacity .4s .8s; }
+  /* Like the page scrolled to the very end: top jaw pinned to the top, bottom jaw to the bottom, same sizes as the page.
+     The mouth opens as wide as the screen is tall. */
+  #entry .mouth > img { position: absolute; display: block; height: auto; transform-origin: 0 0;
+    transition: transform .9s cubic-bezier(.7,0,.2,1); }
+  #entry .top { top: 0; left: 20px; width: calc(100% - 40px); z-index: 1; }
+  #entry .bot { bottom: 0; left: 0; width: 100%; }
+  @media (max-width: 599px) { #entry .top { left: 0; width: 100%; } }
+  /* Star centred between the top teeth (~27% of the width down) and the bottom teeth (~13.5% of the width up),
+     sized to the gap */
+  #entry button { all: unset; cursor: pointer; position: absolute; z-index: 2; left: 50%;
+    top: calc((100dvh + 13.5vw) / 2 + 15px); translate: -50% -50%; border-radius: 50%;
+    width: clamp(386px, calc((100dvh - 40.5vw) * 3.86), max(91.3vw, 562px)); }
+  #entry button img { width: 100%; display: block; animation: breathe 2.4s ease-in-out infinite;
+    transition: transform .5s, opacity .5s; }
+  #entry button:focus-visible { outline: 2px dashed var(--ink); outline-offset: 6px; }
+  @keyframes breathe {
+    0%, 100% { transform: scale(.95); filter: drop-shadow(0 0 0 #14101600); }
+    50% { transform: scale(1.1); filter: drop-shadow(0 0 14px #14101680); }
+  }
+  #entry.open { pointer-events: none; }
+  #entry.open::before { opacity: 0; }
+  #entry.open button img { animation: none; transform: scale(1.4); opacity: 0; }
+  #entry.open .bot { transform: translateY(100vh); }
+  @media (prefers-reduced-motion: reduce) {
+    #entry button img { animation: none; }
+    #entry::before, #entry .mouth > img, #entry button img { transition-duration: .01s; transition-delay: 0s; }
+  }
+
+  /* ===== Background experiment (test only): ?bg=<id>, picker bottom right =====
+     One background, fixed to the screen, painted on the page, the entry and the paper block behind the header,
+     so all three line up seamlessly. --hue sets the accent (picker highlight). */
+  :root { --hue: 25; --base: var(--paper);
+    --a: oklch(74% .2 var(--hue)); --bgi: none; --bgs: auto; }
+  body, #entry::before, header::before { background-color: var(--base); background-image: var(--bgi);
+    background-size: var(--bgs); background-attachment: fixed; background-position: center; }
+  /* Papers: real scans whitened (tools/papers.py), under a white veil (--veil) so text stays readable.
+     ribbed tiles seamlessly; paper-texture (a hand-drawn texture, colour-flipped and whitened) covers the screen. */
+  [data-bg^="paper-"] { --paper: #fff; --base: #fff; --veil: #ffffff66; --bgs: auto, cover; }
+  [data-bg="paper-texture"] { --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-texture.webp); }
+  [data-bg="paper-ribbed"] { --bgs: auto, 1024px; --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-ribbed.webp); }
+  /* Framed (every background but plain): the jaws and the bands that block content behind them are flat
+     --paper (white on papers), never the background. Masks from tools/header_fill.py:
+     header-fill = upper jaw + everything above its outline; footer-fill = lower jaw + everything below its
+     outline. The jaws are the line art (*-ink.webp) over --paper: the regular files' fill is blocky.
+     The top band also covers the 20px gutters, with strips at the outline's edge height (69%). */
+  :is([data-bg]:not([data-bg="plain"])) :is(header img, #entry .top) { content: url(img/header-ink.webp); background: var(--paper);
+    -webkit-mask: url(img/header-fill.png) 0 0 / 100% 100%; mask: url(img/header-fill.png) 0 0 / 100% 100%; }
+  :is([data-bg]:not([data-bg="plain"])) :is(footer img, #entry .bot) { content: url(img/footer-ink.webp); background: var(--paper);
+    -webkit-mask: url(img/footer-fill.png) 0 0 / 100% 100%; mask: url(img/footer-fill.png) 0 0 / 100% 100%; }
+  :is([data-bg]:not([data-bg="plain"])) header::before, :is([data-bg]:not([data-bg="plain"])) #entry .mouth::before { content: ""; position: absolute; z-index: -1;
+    top: 0; left: 0; width: 100%; height: calc((100vw - 40px) * 708 / 2400); background: var(--paper);
+    --m: url(img/header-fill.png) 20px 0 / calc(100% - 40px) 100% no-repeat,
+      linear-gradient(#000 0 0) 0 0 / 20px 69% no-repeat, linear-gradient(#000 0 0) 100% 0 / 20px 69% no-repeat;
+    -webkit-mask: var(--m); mask: var(--m); }
+  :is([data-bg]:not([data-bg="plain"])) #entry .mouth::before { z-index: 0; }
+  @media (max-width: 599px) { :is([data-bg]:not([data-bg="plain"])) header::before, :is([data-bg]:not([data-bg="plain"])) #entry .mouth::before {
+    height: calc(100vw * 708 / 2400); --m: url(img/header-fill.png) 0 0 / 100% 100% no-repeat; } }
+
+  #bgx { position: fixed; right: 12px; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px 8px 12px; border-radius: 999px; background: #141016e6; color: #f5f1e8;
+    font: 600 12px/1 "Space Grotesk", sans-serif; box-shadow: 0 4px 18px #0004; }
+  #bgx .n { display: flex; gap: 3px; }
+  #bgx .n button { all: unset; cursor: pointer; width: 22px; height: 22px; border-radius: 50%; text-align: center;
+    line-height: 22px; }
+  #bgx .n button[aria-pressed="true"] { background: var(--a); color: #141016; }
+  @media (max-width: 599px) { #bgx { left: 8px; right: 8px; bottom: 8px; justify-content: space-between; }
+    #bgx .n button { width: 20px; } }
 </style>
 </head>
 <body>
+<div id="entry">
+  <div class="mouth">
+    <img class="top" src="img/header.webp" alt="">
+    <button type="button" aria-label="Entrer"><img src="img/star.webp" alt=""></button>
+    <img class="bot" src="img/footer.webp" alt="">
+  </div>
+</div>
+<div id="bgx" aria-label="Test des fonds">
+  <div class="n"></div>
+</div>
 <div class="frame">
   <header id="top"><img src="img/header.webp" alt="Mâchoire supérieure du tigre"></header>
 
@@ -89,6 +173,34 @@
   };
   addEventListener('scroll', close, { passive: true }); addEventListener('resize', setLift);
   head.querySelector('img').decode().then(setLift, setLift); setLift();
+
+  // Entry: top jaw rises to the page header's spot (top of page), bottom jaw drops, then the overlay goes
+  history.scrollRestoration = 'manual'; scrollTo(0, 0);
+  const entry = document.getElementById('entry');
+  entry.querySelector('button').addEventListener('click', () => {
+    const top = entry.querySelector('.top'), a = top.getBoundingClientRect();
+    const b = document.querySelector('header img').getBoundingClientRect();  // the page header right underneath
+    top.style.transform = `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width})`;
+    entry.classList.add('open');
+    document.documentElement.classList.remove('intro');
+    setTimeout(() => { document.documentElement.classList.remove('entering'); entry.remove(); }, 1250);
+  });
+
+  // Background experiment: buttons pick the background, kept in the URL
+  {
+    const root = document.documentElement, q = new URLSearchParams(location.search);
+    const opts = [['plain', 'Uni'], ['paper-texture', 'Texture'], ['paper-ribbed', 'Papier vergé']];
+    let bg = opts.some(o => o[0] === q.get('bg')) ? q.get('bg') : 'plain';
+    const n = document.querySelector('#bgx .n');
+    opts.forEach(([id, t], i) => n.insertAdjacentHTML('beforeend', `<button type="button" data-id="${id}" title="${t}">${i}</button>`));
+    const apply = () => {
+      root.dataset.bg = bg;
+      n.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === bg));
+      q.set('bg', bg); history.replaceState(null, '', '?' + q);
+    };
+    n.addEventListener('click', e => { if (e.target.dataset.id) { bg = e.target.dataset.id; apply(); } });
+    apply();
+  }
 </script>
 </body>
 </html>
