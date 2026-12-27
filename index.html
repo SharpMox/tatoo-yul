@@ -71,25 +71,23 @@
   /* Gallery as a catalogue: a series opener (Yul's star, left, with the name sitting on its right branch), then
      pieces with the caption beside the picture, sides alternating */
   .series { position: relative; width: calc(100% + 11rem + clamp(1rem, 4vw, 3rem)); aspect-ratio: 2335 / 1563; margin: 0 0 clamp(3rem, 8vw, 6rem);
-    isolation: isolate; }
+    isolation: isolate; container-type: inline-size; }  /* cqw: the name scales with the star */
   /* the star above a pale ink-tinted band that runs the screen's width behind the faces (30-59% of the star's
      height), so the spike pierces it; --sx / --vw (set in JS) reach from the series' left edge to the screen edges */
   .series::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: url(img/series-star.webp) left / contain no-repeat; }
-  .series::before { content: ""; position: absolute; z-index: 0; top: 22%; bottom: 33%; left: calc(-1 * var(--sx, 0px));
+  .series::before { content: ""; position: absolute; z-index: 0; top: 24%; bottom: 39%; left: calc(-1 * var(--sx, 0px));
     width: var(--vw, 100%); pointer-events: none;
-    /* the page's own ribbed paper (fixed, so the ribs line up), shaded a touch, faded out on every edge */
-    background: linear-gradient(#1410161a 0 0), url(img/paper-ribbed.webp) center / 1024px fixed;
-    -webkit-mask: linear-gradient(transparent, #000 35%, #000 65%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-    -webkit-mask-composite: source-in; mask-composite: intersect; }
+    /* a break in the paper: the ribbing stops and a smooth strip, a shade deeper than the paper, runs the screen's width */
+    background: #ebeaec; }
   .series > div, .series h2, .series p { z-index: 2; }
   .series:not(:first-child) { margin-top: clamp(3rem, 8vw, 6rem); }
   /* in series-star.webp: the right branch's tip at 98.3% and underside at 44.7%; the spike at 44.5%, the ornament's
      bottom at 58.9%. Name: under the branch, right-aligned to its tip. Text: right of the lower spike, under the ornament. */
   .series > div { display: contents; }
   .series h2 { position: absolute; right: 1.7%; top: calc(44.7% + .4rem); margin: 0; text-align: right;
-    font-size: clamp(2.6rem, 6vw, 4.8rem); }
-  .series p { position: absolute; left: calc(44.5% + 1.5rem); top: calc(58.9% + .6rem); margin: 0; max-width: 34ch; }
+    font-size: 7cqw; }  /* fits between the faces' end (72%) and the branch tip */
+  .series p { position: absolute; left: calc(44.5% + 1.5rem); top: calc(61% + .8rem); margin: 0; max-width: 34ch; }  /* just under the band */
   .work img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; }
   .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 4vw, 3rem); align-items: end;
     margin-bottom: clamp(3rem, 8vw, 6rem); }
@@ -319,7 +317,7 @@
     setTimeout(() => { document.documentElement.classList.remove('entering'); entry.remove(); }, 1250);
   });
 
-  // Series stars: the purple spike stands under the star over the header tiger's eye. 90% of the width the CSS gives,
+  // Series stars: the purple spike stands under the star over the header tiger's eye. 63% of the width the CSS gives (90% on phones),
   // smaller only if the left tendril would leave the screen. 0.3395: the lower point of the header star (its spike leans); 0.445: the spike in series-star.webp.
   {
     const place = () => {
@@ -327,7 +325,7 @@
       document.querySelectorAll('.series').forEach(el => {
         el.style.width = el.style.marginLeft = el.style.marginTop = '';
         const mt = parseFloat(getComputedStyle(el).marginTop);
-        const w = Math.min(el.getBoundingClientRect().width * 0.9, (x - 8) / 0.445);
+        const w = Math.min(el.getBoundingClientRect().width * (innerWidth < 600 ? 0.9 : 0.63), (x - 8) / 0.445);  // 30% smaller from tablet up
         el.style.width = w + 'px';
         el.style.marginLeft = x - 0.445 * w - el.parentElement.getBoundingClientRect().left + 'px';
         el.style.setProperty('--sx', x - 0.445 * w + 'px');  // its left edge on screen, for the band
