@@ -82,7 +82,10 @@
   .work:nth-of-type(even) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .work:nth-of-type(even) .cap { order: -1; text-align: right; }
   .work:nth-of-type(even) .cap p { margin-left: auto; }
-  .work img { max-height: 85vh; width: auto; max-width: 100%; cursor: zoom-in; }
+  .work img { width: min(100%, 85vh * var(--r)); cursor: zoom-in; }  /* fills its column, no taller than 85% of the screen; the frame stays tight */
+  .work img, .portrait { border: 1px solid var(--ink); border-radius: 0; }  /* a neat black frame round each picture */
+  .portrait { float: right; width: min(40%, 20rem); height: auto; aspect-ratio: var(--r); margin: 0 0 1.5rem clamp(1rem, 4vw, 3rem); }
+  @media (max-width: 599px) { .portrait { float: none; width: 100%; margin: 0 0 1.5rem; } }
   /* enlarged piece: a native dialog, the picture as big as the screen allows; click or Esc closes */
   #zoom { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: none; cursor: zoom-out; }
   #zoom::backdrop { background: #141016eb; }
@@ -108,7 +111,7 @@
     display: grid; place-items: center; font-weight: 600; }
   /* Pictures: justified rows. Each keeps its own proportions (--r = width/height, written in the HTML) and is
      never cropped; every row fills the width at one height (~320px, 170px on phone); the last row isn't
-     stretched. Temporary pictures from Yul's Instagram (img/ig/) until the real files arrive.
+     stretched. Gallery: Yul's own files (img/gallery/, from WhatsApp 2026-12-27); other pages still use img/ig/.
      When a picture file changes, bump its ?v= so browsers don't pair the new ratio with a cached old file. */
   .photos { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; margin-bottom: 1rem; }
   .photos img { display: block; min-width: 0; height: auto; aspect-ratio: var(--r); border-radius: 4px;
@@ -196,27 +199,31 @@
             <div><h2>Series one</h2><p><i>Placeholder: what this series is about, in two or three lines.</i></p></div>
           </div>
           <article class="work">
-            <img src="img/ig/drawing-1.webp?v=2" style="--r: 2.172" alt="Drawing: face in the waves" loading="lazy">
-            <div class="cap"><h3>Face in the waves</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+            <img src="img/gallery/the-wave.webp" style="--r: 0.739" alt="Drawing: the wave" loading="lazy">
+            <div class="cap"><h3>The wave</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
           </article>
           <article class="work">
-            <img src="img/ig/design-4.webp?v=2" style="--r: 0.854" alt="Drawing: winged tiger" loading="lazy">
-            <div class="cap"><h3>Winged tiger</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+            <img src="img/gallery/night-swim.webp" style="--r: 0.74" alt="Drawing: night swim" loading="lazy">
+            <div class="cap"><h3>Night swim</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
           </article>
           <article class="work">
-            <img src="img/ig/design-5.webp?v=2" style="--r: 0.984" alt="Drawing: tigers" loading="lazy">
-            <div class="cap"><h3>Tigers</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+            <img src="img/gallery/three-faces.webp" style="--r: 1.366" alt="Drawing: three faces" loading="lazy">
+            <div class="cap"><h3>Three faces</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
           </article>
           <div class="series">
             <div><h2>Series two</h2><p><i>Placeholder: what this series is about, in two or three lines.</i></p></div>
           </div>
           <article class="work">
-            <img src="img/ig/design-6.webp?v=2" style="--r: 1.102" alt="Drawing" loading="lazy">
-            <div class="cap"><h3>Untitled</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+            <img src="img/gallery/veiled-figures.webp" style="--r: 1.33" alt="Drawing: veiled figures" loading="lazy">
+            <div class="cap"><h3>Veiled figures</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
           </article>
           <article class="work">
-            <img src="img/ig/design-1.webp?v=2" style="--r: 0.701" alt="Drawing" loading="lazy">
-            <div class="cap"><h3>Untitled</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+            <img src="img/gallery/breath.webp" style="--r: 1.368" alt="Drawing: breath" loading="lazy">
+            <div class="cap"><h3>Breath</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+          </article>
+          <article class="work">
+            <img src="img/gallery/moon-mask.webp" style="--r: 1.367" alt="Drawing: moon mask" loading="lazy">
+            <div class="cap"><h3>Moon mask</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
           </article>
         </section>
         <section class="page" data-page="tattoo">
@@ -233,6 +240,7 @@
         </section>
         <section class="page" data-page="about">
           <h1>Yul</h1>
+          <img class="portrait" src="img/gallery/yul.webp" style="--r: 0.767" alt="Yul, arms wide, in a street with steps behind her">
           <p class="lead">Artist in Paris. Drawings, books and tattoo designs.</p>
           <h2>Bio</h2>
           <p>Yul is an artist based in Paris. Stars, comets, eclipses, dragonflies and tigers, drawn in fine black line.</p>
