@@ -76,7 +76,7 @@
      height), so the spike pierces it; --sx / --vw (set in JS) reach from the series' left edge to the screen edges */
   .series::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: url(img/series-star.webp) left / contain no-repeat; }
-  .series::before { content: ""; position: absolute; z-index: 0; top: 24%; bottom: 39%; left: calc(-1 * var(--sx, 0px));
+  .series::before { content: ""; position: absolute; z-index: 0; top: calc(34% - 18px); bottom: calc(41.5% - 18px); left: calc(-1 * var(--sx, 0px));  /* the faces run 34-58.5% of the star's height; the 36px grain edges straddle that */
     width: var(--vw, 100%); pointer-events: none;
     /* a break in the paper: the ribbing stops and a strip in the ribs' own grey runs the screen's width; its top and
        bottom dissolve into the paper's grain (masks cut from the scan, tools/band_edges.py) instead of a straight cut */
@@ -91,7 +91,7 @@
   .series > div { display: contents; }
   .series h2 { position: absolute; right: 1.7%; top: calc(44.7% + .4rem); margin: 0; text-align: right;
     font-size: 7cqw; }  /* fits between the faces' end (72%) and the branch tip */
-  .series p { position: absolute; left: calc(44.5% + 1.5rem); top: calc(61% + .8rem); margin: 0; max-width: 34ch; }  /* just under the band */
+  .series p { position: absolute; left: calc(44.5% + 1.5rem); top: calc(58.5% + 18px + .6rem); margin: 0; max-width: 34ch; }  /* just under the band */
   .work img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; }
   .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 4vw, 3rem); align-items: end;
     margin-bottom: clamp(3rem, 8vw, 6rem); }
