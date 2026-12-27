@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" class="intro entering">
+<html lang="en" class="intro entering">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,6 +50,9 @@
     font: 400 1.7rem/1.1 "Pirata One", serif; }
   .side a { color: inherit; text-decoration: none; }
   .side a[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
+  .side a:not(.soon) { transition: color .2s; }
+  .side a:not(.soon):hover { color: var(--accent); }
+  .side a:focus-visible, .work img:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
   .side .soon { opacity: .35; cursor: default; }
   .side small { font: 600 .7rem "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
   .page:not(.on) { display: none; }
@@ -63,7 +66,8 @@
   h1 { font-size: clamp(3rem, 9vw, 6.5rem); text-align: center; margin-bottom: .3em; }
   h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 2.5rem 0 1rem; }
   .lead { text-align: center; max-width: 52ch; margin: 0 auto; font-size: 1.15rem; }
-  p { max-width: 64ch; margin-bottom: 1em; }
+  p { max-width: 64ch; margin-bottom: 1em; text-wrap: pretty; }  /* no lone last word */
+  h1, h2, h3 { text-wrap: balance; }
   /* Gallery as a catalogue: a series opener (Yul's star, left, with the name sitting on its right branch), then
      pieces with the caption beside the picture, sides alternating */
   .series { position: relative; width: calc(100% + 11rem + clamp(1rem, 4vw, 3rem)); aspect-ratio: 2335 / 1563; margin: 0 0 clamp(3rem, 8vw, 6rem);
@@ -72,8 +76,12 @@
      height), so the spike pierces it; --sx / --vw (set in JS) reach from the series' left edge to the screen edges */
   .series::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: url(img/series-star.webp) left / contain no-repeat; }
-  .series::before { content: ""; position: absolute; z-index: 0; top: 30%; bottom: 41%; left: calc(-1 * var(--sx, 0px));
-    width: var(--vw, 100%); background: #1410160f; pointer-events: none; }
+  .series::before { content: ""; position: absolute; z-index: 0; top: 22%; bottom: 33%; left: calc(-1 * var(--sx, 0px));
+    width: var(--vw, 100%); pointer-events: none;
+    /* the page's own ribbed paper (fixed, so the ribs line up), shaded a touch, faded out on every edge */
+    background: linear-gradient(#1410161a 0 0), url(img/paper-ribbed.webp) center / 1024px fixed;
+    -webkit-mask: linear-gradient(transparent, #000 35%, #000 65%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect; }
   .series > div, .series h2, .series p { z-index: 2; }
   .series:not(:first-child) { margin-top: clamp(3rem, 8vw, 6rem); }
   /* in series-star.webp: the right branch's tip at 98.3% and underside at 44.7%; the spike at 44.5%, the ornament's
@@ -88,7 +96,16 @@
   .work:nth-of-type(even) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .work:nth-of-type(even) .cap { order: -1; text-align: right; }
   .work:nth-of-type(even) .cap p { margin-left: auto; }
-  .work img { max-height: 85vh; width: auto; max-width: 100%; }
+  .work img { max-height: 85vh; width: auto; max-width: 100%; cursor: zoom-in; }
+  /* enlarged piece: a native dialog, the picture as big as the screen allows; click or Esc closes */
+  #zoom { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: none; cursor: zoom-out; }
+  #zoom::backdrop { background: #141016eb; }
+  #zoom:focus { outline: none; }  /* the dialog takes focus on open; no ring round the whole screen */
+  #zoom img { display: block; width: 100%; height: 100%; object-fit: contain; padding: min(4vw, 3rem); }
+  /* pieces rise in as they enter the screen (class added in JS, so without JS everything shows) */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .8s cubic-bezier(.16, 1, .3, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
   .work:nth-of-type(even) img { justify-self: end; }
   .work h3 { font: 600 .95rem/1.3 "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .25em; margin-bottom: .8em; }
   .work .spec { font-size: .8rem; line-height: 1.5; opacity: .7; }
@@ -157,7 +174,7 @@
 
   /* Background: ribbed paper scan (tools/papers.py), whitened, tiled and fixed to the screen, under a white veil so
      text stays readable; painted on the page and the entry so they line up. The tiger turns white to match it. */
-  :root { --paper: #fff; }
+  :root { --paper: #fff; --accent: #8500ff; }  /* accent: the purple of Yul's star */
   body, #entry::before { background: linear-gradient(#ffffff66 0 0) fixed, url(img/paper-ribbed.webp) center / 1024px fixed #fff; }
   :is(header img, footer img, #entry .top, #entry .bot) { filter: saturate(0) brightness(1.06); }
 </style>
@@ -254,6 +271,7 @@
     <img src="img/footer.webp" alt="Mâchoire inférieure du tigre">
   </footer>
 </div>
+<dialog id="zoom" aria-label="Enlarged piece"><img alt=""></dialog>
 <script>
   // Last --lift px of scroll: the face drops back down in step with the footer, jaws meet at the very end
   const head = document.querySelector('header');
@@ -314,10 +332,28 @@
         el.style.marginLeft = x - 0.445 * w - el.parentElement.getBoundingClientRect().left + 'px';
         el.style.setProperty('--sx', x - 0.445 * w + 'px');  // its left edge on screen, for the band
         el.style.setProperty('--vw', document.documentElement.clientWidth + 'px');
-        el.style.marginTop = mt - Math.min(400, (innerWidth < 600 ? 0.2 : 0.6) * w / 1.494) + 'px';  // the star reaches up over the space above: 400px on desktop, in proportion below
+        const k = innerWidth < 600 ? 0.2 : el.matches(':first-child') ? 0.3 : 0.6;  // the first opener less, so its band clears the jaw
+        el.style.marginTop = mt - Math.min(400, k * w / 1.494) + 'px';  // the star reaches up over the space above: 400px on desktop, in proportion below
       });
     };
     addEventListener('resize', place); addEventListener('load', place); addEventListener('hashchange', place);
+  }
+
+  // Click (or Enter) on a piece: show it enlarged
+  {
+    const zoom = document.getElementById('zoom'), big = zoom.querySelector('img');
+    document.querySelectorAll('.work img').forEach(img => {
+      img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', 'Enlarge: ' + img.alt);
+    });
+    const open = img => { big.src = img.currentSrc || img.src; big.alt = img.alt; zoom.showModal(); };
+    document.addEventListener('click', e => { if (e.target.matches('.work img')) open(e.target); });
+    document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.work img')) open(e.target); });
+    zoom.addEventListener('click', () => zoom.close());
+  }
+  // Pieces rise in once, as they come on screen
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+    document.querySelectorAll('.work').forEach(w => { w.classList.add('reveal'); io.observe(w); });
   }
 </script>
 </body>
