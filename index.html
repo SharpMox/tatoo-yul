@@ -295,10 +295,12 @@
     const place = () => {
       const h = document.querySelector('header img').getBoundingClientRect(), x = h.left + h.width * 0.3395;
       document.querySelectorAll('.series').forEach(el => {
-        el.style.width = el.style.marginLeft = '';
+        el.style.width = el.style.marginLeft = el.style.marginTop = '';
+        const mt = parseFloat(getComputedStyle(el).marginTop);
         const w = Math.min(el.getBoundingClientRect().width * 0.9, (x - 8) / 0.445);
         el.style.width = w + 'px';
         el.style.marginLeft = x - 0.445 * w - el.parentElement.getBoundingClientRect().left + 'px';
+        el.style.marginTop = mt - 0.2 * w / 1.494 + 'px';  // the bare top of the spike (20% of the star's height) reaches up over the space above
       });
     };
     addEventListener('resize', place); addEventListener('load', place); addEventListener('hashchange', place);
