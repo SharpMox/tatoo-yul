@@ -46,7 +46,7 @@
   .pages { max-width: 1300px; width: 100%; margin-inline: auto; }  /* wide: the pictures are the content */
   .side { position: sticky; top: calc(var(--head-h, 0px) + 1rem); display: flex; flex-direction: column; gap: .35rem;
     font: 400 1.7rem/1.1 "Pirata One", serif; }
-  .side a { color: inherit; text-decoration: none; }
+  .side a { color: inherit; text-decoration: none; text-shadow: 0 0 3px #fff, 0 0 8px #fff; }  /* reads over the series star */
   .side a[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
   .side .soon { opacity: .35; cursor: default; }
   .side small { font: 600 .7rem "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
@@ -68,10 +68,8 @@
     background: url(img/series-star.webp) left / contain no-repeat; }
   .series:not(:first-child) { margin-top: clamp(3rem, 8vw, 6rem); }
   /* 44.5%: the spike; 58.9%: the bottom of the ornament under the right branch (series-star.webp) */
-  .series > div { position: absolute; left: 0; right: 0; top: calc(58.9% + .4rem); display: grid; grid-template-columns: 44.5% 1fr; }
-  .series h2 { text-align: right; padding-right: 1.5rem; }  /* name left of the spike, text right of it */
-  .series p { padding-left: 1.5rem; }
-  .series h2 { margin: 0; }
+  .series > div { position: absolute; left: calc(44.5% + 1.5rem); right: 0; top: calc(58.9% + .4rem); }
+  .series h2 { margin: 0 0 .3em; }
   .series p { margin: 0; max-width: 40ch; }
   .work img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; }
   .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 4vw, 3rem); align-items: end;
@@ -84,7 +82,7 @@
   .work h3 { font: 600 .95rem/1.3 "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .25em; margin-bottom: .8em; }
   .work .spec { font-size: .8rem; line-height: 1.5; opacity: .7; }
   .work .cap p:not(.spec) { font-size: .9rem; max-width: 40ch; }
-  @media (max-width: 599px) { .series { width: 100%; } .series h2 { padding-right: .6rem; } .series p { padding-left: .6rem; }
+  @media (max-width: 599px) { .series { width: 100%; } .series > div { left: calc(44.5% + .6rem); }
     .series p { font-size: .85rem; line-height: 1.4; }
     .work, .work:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
     .work:nth-of-type(even) .cap { order: 0; text-align: left; } .work:nth-of-type(even) .cap p { margin-left: 0; }
@@ -289,14 +287,14 @@
     setTimeout(() => { document.documentElement.classList.remove('entering'); entry.remove(); }, 1250);
   });
 
-  // Series stars: the purple spike stands under the star over the header tiger's eye. Same width as the CSS gives,
+  // Series stars: the purple spike stands under the star over the header tiger's eye. 90% of the width the CSS gives,
   // smaller only if the left tendril would leave the screen. 0.342 and 0.445: the spike in header.webp / series-star.webp.
   {
     const place = () => {
       const h = document.querySelector('header img').getBoundingClientRect(), x = h.left + h.width * 0.342;
       document.querySelectorAll('.series').forEach(el => {
         el.style.width = el.style.marginLeft = '';
-        const w = Math.min(el.getBoundingClientRect().width, (x - 8) / 0.445);
+        const w = Math.min(el.getBoundingClientRect().width * 0.9, (x - 8) / 0.445);
         el.style.width = w + 'px';
         el.style.marginLeft = x - 0.445 * w - el.parentElement.getBoundingClientRect().left + 'px';
       });
