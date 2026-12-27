@@ -78,8 +78,12 @@
     background: url(img/series-star.webp) left / contain no-repeat; }
   .series::before { content: ""; position: absolute; z-index: 0; top: 24%; bottom: 39%; left: calc(-1 * var(--sx, 0px));
     width: var(--vw, 100%); pointer-events: none;
-    /* a break in the paper: the ribbing stops and a smooth strip, a shade deeper than the paper, runs the screen's width */
-    background: #ebeaec; }
+    /* a break in the paper: the ribbing stops and a strip in the ribs' own grey runs the screen's width; its top and
+       bottom dissolve into the paper's grain (masks cut from the scan, tools/band_edges.py) instead of a straight cut */
+    background: #eeeeee;
+    --edge: url(img/band-edge-top.png) top left / 1024px 36px repeat-x, url(img/band-edge-bottom.png) bottom left / 1024px 36px repeat-x,
+      linear-gradient(transparent 36px, #000 36px calc(100% - 36px), transparent calc(100% - 36px));
+    -webkit-mask: var(--edge); mask: var(--edge); }
   .series > div, .series h2, .series p { z-index: 2; }
   .series:not(:first-child) { margin-top: clamp(3rem, 8vw, 6rem); }
   /* in series-star.webp: the right branch's tip at 98.3% and underside at 44.7%; the spike at 44.5%, the ornament's
