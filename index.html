@@ -68,30 +68,12 @@
   .lead { text-align: center; max-width: 52ch; margin: 0 auto; font-size: 1.15rem; }
   p { max-width: 64ch; margin-bottom: 1em; text-wrap: pretty; }  /* no lone last word */
   h1, h2, h3 { text-wrap: balance; }
-  /* Gallery as a catalogue: a series opener (Yul's star, left, with the name sitting on its right branch), then
-     pieces with the caption beside the picture, sides alternating */
-  .series { position: relative; width: calc(100% + 11rem + clamp(1rem, 4vw, 3rem)); aspect-ratio: 2335 / 1563; margin: 0 0 clamp(3rem, 8vw, 6rem);
-    isolation: isolate; container-type: inline-size; }  /* cqw: the name scales with the star */
-  /* the star above a pale ink-tinted band that runs the screen's width behind the faces (30-59% of the star's
-     height), so the spike pierces it; --sx / --vw (set in JS) reach from the series' left edge to the screen edges */
-  .series::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: url(img/series-star.webp) left / contain no-repeat; }
-  .series::before { content: ""; position: absolute; z-index: 0; top: calc(33% - 36px); bottom: calc(39% - 36px); left: calc(-1 * var(--sx, 0px));  /* solid over the faces (33-61% of the star's height, lowest chin 59.8%); the 36px grain edges sit outside */
-    width: var(--vw, 100%); pointer-events: none;
-    /* a break in the paper: the ribbing stops and a plain white strip runs the screen's width; its top and
-       bottom dissolve into the paper's grain (masks cut from the scan, tools/band_edges.py) instead of a straight cut */
-    background: #fff;
-    --edge: url(img/band-edge-top.png) top left / 1024px 36px repeat-x, url(img/band-edge-bottom.png) bottom left / 1024px 36px repeat-x,
-      linear-gradient(transparent 36px, #000 36px calc(100% - 36px), transparent calc(100% - 36px));
-    -webkit-mask: var(--edge); mask: var(--edge); }
-  .series > div, .series h2, .series p { z-index: 2; }
+  /* Gallery as a catalogue: series opener on ink, then pieces with the caption beside the picture, sides alternating */
+  .series { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: center;
+    background: var(--ink); color: var(--paper); border-radius: 6px; padding: clamp(1.5rem, 5vw, 4rem); margin: 0 0 clamp(3rem, 8vw, 6rem); }
   .series:not(:first-child) { margin-top: clamp(3rem, 8vw, 6rem); }
-  /* in series-star.webp: the right branch's tip at 98.3% and underside at 44.7%; the spike at 44.5%, the ornament's
-     bottom at 58.9%. Name: under the branch, right-aligned to its tip. Text: right of the lower spike, under the ornament. */
-  .series > div { display: contents; }
-  .series h2 { position: absolute; right: 1.7%; top: calc(44.7% + .4rem); margin: 0; text-align: right;
-    font-size: 7cqw; }  /* fits between the faces' end (72%) and the branch tip */
-  .series p { position: absolute; left: calc(44.5% + 1.5rem); top: calc(61% + 36px + .4rem); margin: 0; max-width: 34ch; }  /* just under the band */
+  .series h2 { margin-top: 0; }
+  .series img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; }
   .work img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; }
   .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 4vw, 3rem); align-items: end;
     margin-bottom: clamp(3rem, 8vw, 6rem); }
@@ -112,10 +94,7 @@
   .work h3 { font: 600 .95rem/1.3 "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .25em; margin-bottom: .8em; }
   .work .spec { font-size: .8rem; line-height: 1.5; opacity: .7; }
   .work .cap p:not(.spec) { font-size: .9rem; max-width: 40ch; }
-  @media (max-width: 599px) { .series { width: 100%; }  /* phone: too small to split, name and text stacked right of the spike */
-    .series > div { display: block; position: absolute; left: calc(44.5% + .6rem); right: 0; top: calc(58.9% + .4rem); }
-    .series h2, .series p { position: static; text-align: left; } .series h2 { font-size: 2.2rem; margin-bottom: .3em; }
-    .series p { font-size: .85rem; line-height: 1.4; } }
+  @media (max-width: 599px) { .series { grid-template-columns: minmax(0, 1fr); } }
   /* under 900px the column is too narrow for picture and caption side by side: stack them */
   @media (max-width: 899px) { .work, .work:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
     .work:nth-of-type(even) .cap { order: 0; text-align: left; } .work:nth-of-type(even) .cap p { margin-left: 0; }
@@ -211,6 +190,7 @@
              with a title, specs and text, placed left and right in turn. Temporary pictures until Yul sends hers. -->
         <section class="page" data-page="gallery">
           <div class="series">
+            <img src="img/ig/drawing-1.webp?v=2" style="--r: 2.172" alt="Series cover" loading="lazy">
             <div><h2>Series one</h2><p><i>Placeholder: what this series is about, in two or three lines.</i></p></div>
           </div>
           <article class="work">
@@ -226,6 +206,7 @@
             <div class="cap"><h3>Tigers</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
           </article>
           <div class="series">
+            <img src="img/ig/design-6.webp?v=2" style="--r: 1.102" alt="Series cover" loading="lazy">
             <div><h2>Series two</h2><p><i>Placeholder: what this series is about, in two or three lines.</i></p></div>
           </div>
           <article class="work">
@@ -320,26 +301,6 @@
     document.documentElement.classList.remove('intro');
     setTimeout(() => { document.documentElement.classList.remove('entering'); entry.remove(); }, 1250);
   });
-
-  // Series stars: the purple spike stands under the star over the header tiger's eye. 63% of the width the CSS gives (90% on phones),
-  // smaller only if the left tendril would leave the screen. 0.3395: the lower point of the header star (its spike leans); 0.445: the spike in series-star.webp.
-  {
-    const place = () => {
-      const h = document.querySelector('header img').getBoundingClientRect(), x = h.left + h.width * 0.3395;
-      document.querySelectorAll('.series').forEach(el => {
-        el.style.width = el.style.marginLeft = el.style.marginTop = '';
-        const mt = parseFloat(getComputedStyle(el).marginTop);
-        const w = Math.min(el.getBoundingClientRect().width * (innerWidth < 600 ? 0.9 : 0.63), (x - 8) / 0.445);  // 30% smaller from tablet up
-        el.style.width = w + 'px';
-        el.style.marginLeft = x - 0.445 * w - el.parentElement.getBoundingClientRect().left + 'px';
-        el.style.setProperty('--sx', x - 0.445 * w + 'px');  // its left edge on screen, for the band
-        el.style.setProperty('--vw', document.documentElement.clientWidth + 'px');
-        const k = innerWidth < 600 ? 0.2 : el.matches(':first-child') ? 0.3 : 0.6;  // the first opener less, so its band clears the jaw
-        el.style.marginTop = mt - Math.min(400, k * w / 1.494) + 'px';  // the star reaches up over the space above: 400px on desktop, in proportion below
-      });
-    };
-    addEventListener('resize', place); addEventListener('load', place); addEventListener('hashchange', place);
-  }
 
   // Click (or Enter) on a piece: show it enlarged
   {
