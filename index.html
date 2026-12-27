@@ -288,6 +288,21 @@
     document.documentElement.classList.remove('intro');
     setTimeout(() => { document.documentElement.classList.remove('entering'); entry.remove(); }, 1250);
   });
+
+  // Series stars: the purple spike stands under the star over the header tiger's eye. Same width as the CSS gives,
+  // smaller only if the left tendril would leave the screen. 0.342 and 0.445: the spike in header.webp / series-star.webp.
+  {
+    const place = () => {
+      const h = document.querySelector('header img').getBoundingClientRect(), x = h.left + h.width * 0.342;
+      document.querySelectorAll('.series').forEach(el => {
+        el.style.width = el.style.marginLeft = '';
+        const w = Math.min(el.getBoundingClientRect().width, (x - 8) / 0.445);
+        el.style.width = w + 'px';
+        el.style.marginLeft = x - 0.445 * w - el.parentElement.getBoundingClientRect().left + 'px';
+      });
+    };
+    addEventListener('resize', place); addEventListener('load', place); addEventListener('hashchange', place);
+  }
 </script>
 </body>
 </html>
