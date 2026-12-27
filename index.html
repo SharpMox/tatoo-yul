@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" class="intro entering">
+<html lang="en" class="intro entering">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -44,10 +44,15 @@
   main.layout { max-width: none; padding-inline: 20px; display: grid; grid-template-columns: 11rem minmax(0, 1fr) 11rem;
     gap: clamp(1rem, 4vw, 3rem); align-items: start; }  /* empty third column mirrors the nav: content centred on screen */
   .pages { max-width: 1300px; width: 100%; margin-inline: auto; }  /* wide: the pictures are the content */
-  .side { position: sticky; top: calc(var(--head-h, 0px) + 1rem); display: flex; flex-direction: column; gap: .35rem;
+  /* white glow behind the whole menu (one filter, so no link's glow covers another's text); reads over the series star */
+  .side { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 14px #fff) drop-shadow(0 0 32px #fff) drop-shadow(0 0 60px #fff);
+    position: sticky; z-index: 2; top: calc(var(--head-h, 0px) + 1rem); display: flex; flex-direction: column; gap: .35rem;
     font: 400 1.7rem/1.1 "Pirata One", serif; }
   .side a { color: inherit; text-decoration: none; }
   .side a[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
+  .side a:not(.soon) { transition: color .2s; }
+  .side a:not(.soon):hover { color: var(--accent); }
+  .side a:focus-visible, .work img:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
   .side .soon { opacity: .35; cursor: default; }
   .side small { font: 600 .7rem "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
   .page:not(.on) { display: none; }
@@ -61,17 +66,60 @@
   h1 { font-size: clamp(3rem, 9vw, 6.5rem); text-align: center; margin-bottom: .3em; }
   h2 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 2.5rem 0 1rem; }
   .lead { text-align: center; max-width: 52ch; margin: 0 auto; font-size: 1.15rem; }
-  p { max-width: 64ch; margin-bottom: 1em; }
+  p { max-width: 64ch; margin-bottom: 1em; text-wrap: pretty; }  /* no lone last word */
+  h1, h2, h3 { text-wrap: balance; }
+  /* Gallery as a catalogue: series opener on ink, then pieces with the caption beside the picture, sides alternating.
+     Opener: text only, the name big at top left, the description low in the right half */
+  .series { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; row-gap: clamp(2rem, 6vw, 5rem);
+    background: var(--ink); color: var(--paper); border-radius: 6px; padding: clamp(1.5rem, 5vw, 4rem); margin: 0 0 clamp(3rem, 8vw, 6rem); }
+  .series:not(:first-child) { margin-top: clamp(3rem, 8vw, 6rem); }
+  .series > div { display: contents; }
+  .series h2 { grid-column: 1 / -1; margin: 0; font-size: clamp(3rem, 8vw, 6.5rem); line-height: .95; }
+  .series p { grid-column: 2; margin: 0; max-width: 38ch; }
+  .work img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; }
+  .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 4vw, 3rem); align-items: end;
+    margin-bottom: clamp(3rem, 8vw, 6rem); }
+  .work:nth-of-type(even) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .work:nth-of-type(even) .cap { order: -1; text-align: right; }
+  .work:nth-of-type(even) .cap p { margin-left: auto; }
+  .work img { width: min(100%, 85vh * var(--r)); cursor: zoom-in; }  /* fills its column, no taller than 85% of the screen; the frame stays tight */
+  .work img, .portrait { border: 1px solid var(--ink); border-radius: 0; }  /* a neat black frame round each picture */
+  .portrait { float: right; width: min(40%, 20rem); height: auto; aspect-ratio: var(--r); margin: 0 0 1.5rem clamp(1rem, 4vw, 3rem); }
+  @media (max-width: 599px) { .portrait { float: none; width: 100%; margin: 0 0 1.5rem; } }
+  /* enlarged piece: a native dialog, the picture as big as the screen allows; click or Esc closes */
+  #zoom { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: none; cursor: zoom-out; }
+  #zoom::backdrop { background: #141016eb; }
+  #zoom:focus { outline: none; }  /* the dialog takes focus on open; no ring round the whole screen */
+  #zoom img { display: block; width: 100%; height: 100%; object-fit: contain; padding: min(4vw, 3rem); }
+  /* pieces rise in as they enter the screen (class added in JS, so without JS everything shows) */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s, transform .8s cubic-bezier(.16, 1, .3, 1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+  .work:nth-of-type(even) img { justify-self: end; }
+  .work h3 { font: 600 .95rem/1.3 "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .25em; margin-bottom: .8em; }
+  .work .spec { font-size: .8rem; line-height: 1.5; opacity: .7; }
+  .work .cap p:not(.spec) { font-size: .9rem; max-width: 40ch; }
+  @media (max-width: 599px) { .series p { grid-column: 1 / -1; }
+    .side { filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 8px #fff); } }  /* phone: the menu sits right above the panel; a short glow keeps off it */
+  /* under 900px the column is too narrow for picture and caption side by side: stack them */
+  @media (max-width: 899px) { .work, .work:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
+    .work:nth-of-type(even) .cap { order: 0; text-align: left; } .work:nth-of-type(even) .cap p { margin-left: 0; }
+    .work:nth-of-type(even) img { justify-self: start; } }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 40%), 1fr)); gap: 12px; }
   .grid div { aspect-ratio: 4/5; border: 2px solid var(--ink); border-radius: 6px;
     background: repeating-linear-gradient(45deg, transparent 0 10px, #1410160d 10px 20px);
     display: grid; place-items: center; font-weight: 600; }
   /* Pictures: justified rows. Each keeps its own proportions (--r = width/height, written in the HTML) and is
      never cropped; every row fills the width at one height (~320px, 170px on phone); the last row isn't
-     stretched. Temporary pictures from Yul's Instagram (img/ig/) until the real files arrive.
+     stretched. Gallery: Yul's own files (img/gallery/, from WhatsApp 2026-12-27); other pages still use img/ig/.
      When a picture file changes, bump its ?v= so browsers don't pair the new ratio with a cached old file. */
+  /* a heading with its action on the same line, the button at the far end; wraps under the title on narrow screens */
+  .title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
+  .title-row h2 { margin-bottom: 0; }
+  .title-row + .photos { margin-top: 1.5rem; }
+  .note { font-size: .85rem; opacity: .7; margin: .5rem 0 1.5rem; }  /* a small aside under a heading */
   .photos { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 14px; margin-bottom: 1rem; }
-  .photos img { display: block; min-width: 0; height: auto; aspect-ratio: var(--r); border-radius: 4px;
+  .photos img { display: block; min-width: 0; height: auto; aspect-ratio: var(--r); border: 1px solid var(--ink); border-radius: 0;
     flex: var(--r) 1 calc(var(--r) * 320px); object-fit: contain; }  /* contain: never squash, even with a stale file */
   .photos::after { content: ""; flex: 1e4 1 0; }
   @media (max-width: 599px) { .photos { gap: 8px; } .photos img { flex-basis: calc(var(--r) * 170px); } }
@@ -116,30 +164,11 @@
     #entry::before, #entry .mouth > img, #entry .mouth::before, #entry .mouth::after, #entry button img { transition-duration: .01s; transition-delay: 0s; }
   }
 
-  /* ===== Background experiment (test only): ?bg=<id>, picker bottom right =====
-     One background, fixed to the screen, painted on the page and the entry so they line up seamlessly. The jaws
-     and the paper block behind the header stay as on plain paper. --hue sets the accent (picker highlight). */
-  :root { --hue: 25; --base: var(--paper);
-    --a: oklch(74% .2 var(--hue)); --bgi: none; --bgs: auto; }
-  body, #entry::before { background-color: var(--base); background-image: var(--bgi);
-    background-size: var(--bgs); background-attachment: fixed; background-position: center; }
-  /* Papers: real scans whitened (tools/papers.py), under a white veil (--veil) so text stays readable.
-     ribbed tiles seamlessly; paper-texture (a hand-drawn texture, colour-flipped and whitened) covers the screen. */
-  [data-bg^="paper-"] { --base: #fff; --veil: #ffffff66; --bgs: auto, cover; }
-  [data-bg="paper-texture"] { --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-texture.webp); }
-  /* ribbed paper with the tiger (jaws and bands) turned white to match it */
-  [data-bg="paper-ribbed-white"] { --paper: #fff; --bgs: auto, 1024px; --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-ribbed.webp); }
-  [data-bg="paper-ribbed-white"] :is(header img, footer img, #entry .top, #entry .bot) { filter: saturate(0) brightness(1.06); }
-
-  #bgx { position: fixed; right: 12px; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 10px;
-    padding: 8px 10px 8px 12px; border-radius: 999px; background: #141016e6; color: #f5f1e8;
-    font: 600 12px/1 "Space Grotesk", sans-serif; box-shadow: 0 4px 18px #0004; }
-  #bgx .n { display: flex; gap: 3px; }
-  #bgx .n button { all: unset; cursor: pointer; width: 22px; height: 22px; border-radius: 50%; text-align: center;
-    line-height: 22px; }
-  #bgx .n button[aria-pressed="true"] { background: var(--a); color: #141016; }
-  @media (max-width: 599px) { #bgx { left: 8px; right: 8px; bottom: 8px; justify-content: space-between; }
-    #bgx .n button { width: 20px; } }
+  /* Background: ribbed paper scan (tools/papers.py), whitened, tiled and fixed to the screen, under a white veil so
+     text stays readable; painted on the page and the entry so they line up. The tiger turns white to match it. */
+  :root { --paper: #fff; --accent: #8500ff; }  /* accent: the purple of Yul's star */
+  body, #entry::before { background: linear-gradient(#ffffff66 0 0) fixed, url(img/paper-ribbed.webp) center / 1024px fixed #fff; }
+  :is(header img, footer img, #entry .top, #entry .bot) { filter: saturate(0) brightness(1.06); }
 </style>
 </head>
 <body>
@@ -149,9 +178,6 @@
     <button type="button" aria-label="Entrer"><img src="img/star.webp" alt=""></button>
     <img class="bot" src="img/footer.webp" alt="">
   </div>
-</div>
-<div id="bgx" aria-label="Test des fonds">
-  <div class="n"></div>
 </div>
 <div class="frame">
   <header id="top"><img src="img/header.webp" alt="Mâchoire supérieure du tigre"></header>
@@ -171,29 +197,54 @@
         <!-- Real info from Yul's Instagram (2026-12-09). CLIENT RULE (non-negotiable): stay vague about Yul doing
              tattoos; talk about tattoo DESIGNS. Allowed (Max, 2026-12-09): the studio name, booking (for designs),
              healed tattoo photos. -->
+        <!-- Catalogue layout (Max, 2026-12-27, from a Canva portfolio): a series opener, then one entry per piece
+             with a title, specs and text, placed left and right in turn. Temporary pictures until Yul sends hers. -->
         <section class="page" data-page="gallery">
-          <h1>Yul</h1>
-          <p class="lead">Artist in Paris. Drawings, books and tattoo designs.</p>
-          <h2>Art book</h2>
-          <p>A few copies of the art book are still available. To order one, write via Instagram DM or <a href="mailto:pelykhyul@gmail.com">pelykhyul@gmail.com</a>.</p>
-          <div class="photos"><img src="img/ig/book-1.webp?v=2" style="--r: 0.740" alt="Art book cover" loading="lazy"><img src="img/ig/book-2.webp?v=2" style="--r: 0.740" alt="Art book and prints" loading="lazy"></div>
-          <h2>Drawings</h2>
-          <div class="photos"><img src="img/ig/drawing-1.webp?v=2" style="--r: 2.172" alt="Drawing: face in the waves" loading="lazy"><img src="img/ig/design-4.webp?v=2" style="--r: 0.854" alt="Drawing: winged tiger" loading="lazy"><img src="img/ig/design-5.webp?v=2" style="--r: 0.984" alt="Drawing: tigers" loading="lazy"></div>
+          <div class="series">
+            <div><h2>Pleiades</h2><p><i>Placeholder: what this series is about, in two or three lines.</i></p></div>
+          </div>
+          <article class="work">
+            <img src="img/gallery/hands.webp" style="--r: 0.771" alt="Drawing: hands" loading="lazy">
+            <div class="cap"><h3>Hands</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+          </article>
+          <article class="work">
+            <img src="img/gallery/the-wave.webp" style="--r: 0.755" alt="Drawing: the wave" loading="lazy">
+            <div class="cap"><h3>The wave</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+          </article>
+          <article class="work">
+            <img src="img/gallery/stars.webp" style="--r: 0.765" alt="Drawing: stars" loading="lazy">
+            <div class="cap"><h3>Stars</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+          </article>
+          <article class="work">
+            <img src="img/gallery/moon-mask.webp" style="--r: 1.337" alt="Drawing: moon mask" loading="lazy">
+            <div class="cap"><h3>Moon mask</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+          </article>
+          <article class="work">
+            <img src="img/gallery/breath.webp" style="--r: 1.346" alt="Drawing: breath" loading="lazy">
+            <div class="cap"><h3>Breath</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+          </article>
+          <article class="work">
+            <img src="img/gallery/veiled-figures.webp" style="--r: 1.312" alt="Drawing: veiled figures" loading="lazy">
+            <div class="cap"><h3>Veiled figures</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+          </article>
+          <article class="work">
+            <img src="img/gallery/flowers.webp" style="--r: 1.296" alt="Drawing: flowers" loading="lazy">
+            <div class="cap"><h3>Flowers</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
+          </article>
         </section>
         <section class="page" data-page="tattoo">
-          <h1>Tattoo designs</h1>
-          <p class="lead">Original designs, drawn by hand. Available designs below, or your own idea.</p>
-          <p>Booking for designs is open for December, January and February, at <a href="https://www.legaminadixdoigts.com" target="_blank" rel="noopener">Le Gamin à Dix Doigts</a>, Paris 11e.</p>
-          <p><a class="cta" href="mailto:pelykhyul@gmail.com?subject=Design%20booking">Book a design</a></p>
-          <h2>Available designs</h2>
-          <div class="photos"><img src="img/ig/design-1.webp?v=2" style="--r: 0.701" alt="Available design 1" loading="lazy"><img src="img/ig/design-2.webp?v=2" style="--r: 0.993" alt="Available design 2" loading="lazy"><img src="img/ig/design-3.webp?v=2" style="--r: 1.101" alt="Available design 3" loading="lazy"><img src="img/ig/design-4.webp?v=2" style="--r: 0.854" alt="Available design 4" loading="lazy"><img src="img/ig/design-5.webp?v=2" style="--r: 0.984" alt="Available design 5" loading="lazy"><img src="img/ig/design-6.webp?v=2" style="--r: 1.102" alt="Available design 6" loading="lazy"><img src="img/ig/design-7.webp?v=2" style="--r: 0.914" alt="Available design 7" loading="lazy"></div>
-          <h2>Birds</h2>
-          <div class="grid"><div>01</div><div>02</div><div>03</div></div>
-          <h2>Healed</h2>
-          <div class="photos"><img src="img/ig/healed-1.webp?v=2" style="--r: 0.754" alt="Healed tattoo 1" loading="lazy"><img src="img/ig/healed-2.webp?v=2" style="--r: 0.760" alt="Healed tattoo 2" loading="lazy"><img src="img/ig/healed-3.webp?v=2" style="--r: 0.981" alt="Healed tattoo 3" loading="lazy"><img src="img/ig/healed-4.webp?v=2" style="--r: 0.982" alt="Healed tattoo 4" loading="lazy"><img src="img/ig/healed-5.webp?v=2" style="--r: 0.840" alt="Healed tattoo 5" loading="lazy"><img src="img/ig/healed-6.webp?v=2" style="--r: 0.816" alt="Healed tattoo 6" loading="lazy"></div>
+          <h1>Tattoo Designs</h1>
+          <p class="lead">Original designs, drawn by hand. Recent designs below, or your own idea.</p>
+          <div class="title-row"><h2>Recent Designs</h2><a class="cta" href="mailto:pelykhyul@gmail.com?subject=Design%20booking">Book a design</a></div>
+          <p class="note">Some may no longer be available.</p>
+          <div class="photos"><img src="img/ig/design-1.webp?v=2" style="--r: 0.701" alt="Recent design 1" loading="lazy"><img src="img/ig/design-2.webp?v=2" style="--r: 0.993" alt="Recent design 2" loading="lazy"><img src="img/ig/design-3.webp?v=2" style="--r: 1.101" alt="Recent design 3" loading="lazy"><img src="img/ig/design-4.webp?v=2" style="--r: 0.854" alt="Recent design 4" loading="lazy"><img src="img/ig/design-5.webp?v=2" style="--r: 0.984" alt="Recent design 5" loading="lazy"><img src="img/ig/design-6.webp?v=2" style="--r: 1.102" alt="Recent design 6" loading="lazy"><img src="img/ig/design-7.webp?v=2" style="--r: 0.914" alt="Recent design 7" loading="lazy"></div>
+          <div class="title-row"><h2>Tattoos</h2><a class="cta" href="mailto:pelykhyul@gmail.com?subject=Tattoo%20booking">Book a tattoo</a></div>
+          <div class="photos"><img src="img/ig/healed-1.webp?v=2" style="--r: 0.754" alt="Healed tattoo 1" loading="lazy"><img src="img/ig/healed-2.webp?v=2" style="--r: 0.760" alt="Healed tattoo 2" loading="lazy"><img src="img/ig/healed-3.webp?v=2" style="--r: 0.981" alt="Healed tattoo 3" loading="lazy"><img src="img/ig/healed-4.webp?v=2" style="--r: 0.982" alt="Healed tattoo 4" loading="lazy"><img src="img/ig/healed-5.webp?v=2" style="--r: 0.840" alt="Healed tattoo 5" loading="lazy"><img src="img/ig/healed-6.webp?v=2" style="--r: 0.816" alt="Healed tattoo 6" loading="lazy"><img src="img/tattoo/neck-shoulder.webp" style="--r: 0.725" alt="Tattoo by Yul: suns and a crescent from the neck down the shoulder" loading="lazy"><img src="img/tattoo/knee-1.webp" style="--r: 0.695" alt="Tattoo by Yul: a winged dragon over the knee" loading="lazy"><img src="img/tattoo/knee-2.webp" style="--r: 0.67" alt="Tattoo by Yul: the winged dragon over the knee, seen from the side" loading="lazy"><img src="img/tattoo/torso.webp" style="--r: 0.667" alt="Tattoo by Yul: suns and vines down the chest and stomach" loading="lazy"></div>
         </section>
         <section class="page" data-page="about">
-          <h1>About</h1>
+          <h1>Yul</h1>
+          <img class="portrait" src="img/gallery/yul.webp" style="--r: 0.767" alt="Yul, arms wide, in a street with steps behind her">
+          <p class="lead">Artist in Paris. Drawings, books and tattoo designs.</p>
           <h2>Bio</h2>
           <p>Yul is an artist based in Paris. Stars, comets, eclipses, dragonflies and tigers, drawn in fine black line.</p>
           <p><i>Placeholder: Yul's own bio to come.</i></p>
@@ -215,6 +266,7 @@
     <img src="img/footer.webp" alt="Mâchoire inférieure du tigre">
   </footer>
 </div>
+<dialog id="zoom" aria-label="Enlarged piece"><img alt=""></dialog>
 <script>
   // Last --lift px of scroll: the face drops back down in step with the footer, jaws meet at the very end
   const head = document.querySelector('header');
@@ -262,20 +314,21 @@
     setTimeout(() => { document.documentElement.classList.remove('entering'); entry.remove(); }, 1250);
   });
 
-  // Background experiment: buttons pick the background, kept in the URL
+  // Click (or Enter) on a piece: show it enlarged
   {
-    const root = document.documentElement, q = new URLSearchParams(location.search);
-    const opts = [['plain', 'Uni'], ['paper-texture', 'Texture'], ['paper-ribbed-white', 'Papier vergé, tigre blanc']];
-    let bg = opts.some(o => o[0] === q.get('bg')) ? q.get('bg') : 'plain';
-    const n = document.querySelector('#bgx .n');
-    opts.forEach(([id, t], i) => n.insertAdjacentHTML('beforeend', `<button type="button" data-id="${id}" title="${t}">${i}</button>`));
-    const apply = () => {
-      root.dataset.bg = bg;
-      n.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === bg));
-      q.set('bg', bg); history.replaceState(null, '', '?' + q + location.hash);
-    };
-    n.addEventListener('click', e => { if (e.target.dataset.id) { bg = e.target.dataset.id; apply(); } });
-    apply();
+    const zoom = document.getElementById('zoom'), big = zoom.querySelector('img');
+    document.querySelectorAll('.work img').forEach(img => {
+      img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', 'Enlarge: ' + img.alt);
+    });
+    const open = img => { big.src = img.currentSrc || img.src; big.alt = img.alt; zoom.showModal(); };
+    document.addEventListener('click', e => { if (e.target.matches('.work img')) open(e.target); });
+    document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.work img')) open(e.target); });
+    zoom.addEventListener('click', () => zoom.close());
+  }
+  // Pieces rise in once, as they come on screen
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+    document.querySelectorAll('.work').forEach(w => { w.classList.add('reveal'); io.observe(w); });
   }
 </script>
 </body>
