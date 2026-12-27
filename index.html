@@ -300,7 +300,7 @@
         const w = Math.min(el.getBoundingClientRect().width * 0.9, (x - 8) / 0.445);
         el.style.width = w + 'px';
         el.style.marginLeft = x - 0.445 * w - el.parentElement.getBoundingClientRect().left + 'px';
-        el.style.marginTop = mt - Math.min(300, 0.27 * w / 1.494) + 'px';  // the top of the spike reaches 300px up over the space above (never past its bare part, 27% of the star's height)
+        el.style.marginTop = mt - Math.min(400, (innerWidth < 600 ? 0.2 : 0.6) * w / 1.494) + 'px';  // the star reaches up over the space above: 400px on desktop, in proportion below
       });
     };
     addEventListener('resize', place); addEventListener('load', place); addEventListener('hashchange', place);
