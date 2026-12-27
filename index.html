@@ -288,10 +288,10 @@
   });
 
   // Series stars: the purple spike stands under the star over the header tiger's eye. 90% of the width the CSS gives,
-  // smaller only if the left tendril would leave the screen. 0.342 and 0.445: the spike in header.webp / series-star.webp.
+  // smaller only if the left tendril would leave the screen. 0.3395: the lower point of the header star (its spike leans); 0.445: the spike in series-star.webp.
   {
     const place = () => {
-      const h = document.querySelector('header img').getBoundingClientRect(), x = h.left + h.width * 0.342;
+      const h = document.querySelector('header img').getBoundingClientRect(), x = h.left + h.width * 0.3395;
       document.querySelectorAll('.series').forEach(el => {
         el.style.width = el.style.marginLeft = '';
         const w = Math.min(el.getBoundingClientRect().width * 0.9, (x - 8) / 0.445);
