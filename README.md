@@ -10,6 +10,6 @@ Website test for Yul: the tiger jaws frame the page.
 
 - Pages: `#gallery` (home: books + drawings), `#tattoo`, `#about` (bio + artist statement), `#contact`, Shop greyed out; left nav column, stub content. The entry screen only shows on a bare visit.
 - Entry screen: the jaws as at the end of the page, mouth open, a pulsing star (`img/star.webp`); clicking it opens the jaws onto the page.
-- Background: ribbed paper with the tiger turned white (picked 2026-12-27; plain and paper-texture dropped).
+- Background: ribbed paper with the tiger turned white (picked 2026-12-27; plain and paper-texture dropped), with flat paper bands under the jaws out to the screen edges (`img/*-fill.png`, `tools/header_fill.py`). Paper images: `tools/papers.py`.
 
 Open `index.html` in a browser (or `python3 -m http.server`). No build step.
