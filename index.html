@@ -64,10 +64,11 @@
   p { max-width: 64ch; margin-bottom: 1em; }
   /* Gallery as a catalogue: series opener on ink, then pieces with the caption beside the picture, sides alternating */
   .series { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3rem); align-items: center;
-    background: #000 url(img/series-bg.webp) center / 100% auto no-repeat; color: var(--paper); border-radius: 6px; padding: clamp(1.5rem, 5vw, 4rem); margin: 0 0 clamp(3rem, 8vw, 6rem); }
+    background: #000 url(img/series-bg.webp) center / 125% auto no-repeat; min-height: clamp(16rem, 30vw, 22rem); color: var(--paper); border-radius: 6px; padding: clamp(1.5rem, 5vw, 4rem); margin: 0 0 clamp(3rem, 8vw, 6rem); }
+  .series > div { grid-column: 2; }
   .series:not(:first-child) { margin-top: clamp(3rem, 8vw, 6rem); }
   .series h2 { margin-top: 0; }
-  .series img, .work img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; }
+  .work img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; }
   .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 4vw, 3rem); align-items: end;
     margin-bottom: clamp(3rem, 8vw, 6rem); }
   .work:nth-of-type(even) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
@@ -78,7 +79,8 @@
   .work h3 { font: 600 .95rem/1.3 "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .25em; margin-bottom: .8em; }
   .work .spec { font-size: .8rem; line-height: 1.5; opacity: .7; }
   .work .cap p:not(.spec) { font-size: .9rem; max-width: 40ch; }
-  @media (max-width: 599px) { .series, .work, .work:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 599px) { .series { background-size: 260% auto; } .series > div { grid-column: 1; }
+    .series, .work, .work:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
     .work:nth-of-type(even) .cap { order: 0; text-align: left; } .work:nth-of-type(even) .cap p { margin-left: 0; }
     .work:nth-of-type(even) img { justify-self: start; } }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 40%), 1fr)); gap: 12px; }
@@ -135,30 +137,11 @@
     #entry::before, #entry .mouth > img, #entry .mouth::before, #entry .mouth::after, #entry button img { transition-duration: .01s; transition-delay: 0s; }
   }
 
-  /* ===== Background experiment (test only): ?bg=<id>, picker bottom right =====
-     One background, fixed to the screen, painted on the page and the entry so they line up seamlessly. The jaws
-     and the paper block behind the header stay as on plain paper. --hue sets the accent (picker highlight). */
-  :root { --hue: 25; --base: var(--paper);
-    --a: oklch(74% .2 var(--hue)); --bgi: none; --bgs: auto; }
-  body, #entry::before { background-color: var(--base); background-image: var(--bgi);
-    background-size: var(--bgs); background-attachment: fixed; background-position: center; }
-  /* Papers: real scans whitened (tools/papers.py), under a white veil (--veil) so text stays readable.
-     ribbed tiles seamlessly; paper-texture (a hand-drawn texture, colour-flipped and whitened) covers the screen. */
-  [data-bg^="paper-"] { --base: #fff; --veil: #ffffff66; --bgs: auto, cover; }
-  [data-bg="paper-texture"] { --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-texture.webp); }
-  /* ribbed paper with the tiger (jaws and bands) turned white to match it */
-  [data-bg="paper-ribbed-white"] { --paper: #fff; --bgs: auto, 1024px; --bgi: linear-gradient(var(--veil) 0 0), url(img/paper-ribbed.webp); }
-  [data-bg="paper-ribbed-white"] :is(header img, footer img, #entry .top, #entry .bot) { filter: saturate(0) brightness(1.06); }
-
-  #bgx { position: fixed; right: 12px; bottom: 12px; z-index: 20; display: flex; align-items: center; gap: 10px;
-    padding: 8px 10px 8px 12px; border-radius: 999px; background: #141016e6; color: #f5f1e8;
-    font: 600 12px/1 "Space Grotesk", sans-serif; box-shadow: 0 4px 18px #0004; }
-  #bgx .n { display: flex; gap: 3px; }
-  #bgx .n button { all: unset; cursor: pointer; width: 22px; height: 22px; border-radius: 50%; text-align: center;
-    line-height: 22px; }
-  #bgx .n button[aria-pressed="true"] { background: var(--a); color: #141016; }
-  @media (max-width: 599px) { #bgx { left: 8px; right: 8px; bottom: 8px; justify-content: space-between; }
-    #bgx .n button { width: 20px; } }
+  /* Background: ribbed paper scan (tools/papers.py), whitened, tiled and fixed to the screen, under a white veil so
+     text stays readable; painted on the page and the entry so they line up. The tiger turns white to match it. */
+  :root { --paper: #fff; }
+  body, #entry::before { background: linear-gradient(#ffffff66 0 0) fixed, url(img/paper-ribbed.webp) center / 1024px fixed #fff; }
+  :is(header img, footer img, #entry .top, #entry .bot) { filter: saturate(0) brightness(1.06); }
 </style>
 </head>
 <body>
@@ -168,9 +151,6 @@
     <button type="button" aria-label="Entrer"><img src="img/star.webp" alt=""></button>
     <img class="bot" src="img/footer.webp" alt="">
   </div>
-</div>
-<div id="bgx" aria-label="Test des fonds">
-  <div class="n"></div>
 </div>
 <div class="frame">
   <header id="top"><img src="img/header.webp" alt="Mâchoire supérieure du tigre"></header>
@@ -194,7 +174,6 @@
              with a title, specs and text, placed left and right in turn. Temporary pictures until Yul sends hers. -->
         <section class="page" data-page="gallery">
           <div class="series">
-            <img src="img/ig/drawing-1.webp?v=2" style="--r: 2.172" alt="Series cover" loading="lazy">
             <div><h2>Series one</h2><p><i>Placeholder: what this series is about, in two or three lines.</i></p></div>
           </div>
           <article class="work">
@@ -210,7 +189,6 @@
             <div class="cap"><h3>Tigers</h3><p class="spec">Ink on paper<br>00 × 00 cm<br>2026</p><p><i>Placeholder: a few lines about this piece.</i></p></div>
           </article>
           <div class="series">
-            <img src="img/ig/design-6.webp?v=2" style="--r: 1.102" alt="Series cover" loading="lazy">
             <div><h2>Series two</h2><p><i>Placeholder: what this series is about, in two or three lines.</i></p></div>
           </div>
           <article class="work">
@@ -304,22 +282,6 @@
     document.documentElement.classList.remove('intro');
     setTimeout(() => { document.documentElement.classList.remove('entering'); entry.remove(); }, 1250);
   });
-
-  // Background experiment: buttons pick the background, kept in the URL
-  {
-    const root = document.documentElement, q = new URLSearchParams(location.search);
-    const opts = [['plain', 'Uni'], ['paper-texture', 'Texture'], ['paper-ribbed-white', 'Papier vergé, tigre blanc']];
-    let bg = opts.some(o => o[0] === q.get('bg')) ? q.get('bg') : 'plain';
-    const n = document.querySelector('#bgx .n');
-    opts.forEach(([id, t], i) => n.insertAdjacentHTML('beforeend', `<button type="button" data-id="${id}" title="${t}">${i}</button>`));
-    const apply = () => {
-      root.dataset.bg = bg;
-      n.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === bg));
-      q.set('bg', bg); history.replaceState(null, '', '?' + q + location.hash);
-    };
-    n.addEventListener('click', e => { if (e.target.dataset.id) { bg = e.target.dataset.id; apply(); } });
-    apply();
-  }
 </script>
 </body>
 </html>
