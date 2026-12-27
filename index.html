@@ -67,7 +67,14 @@
   /* Gallery as a catalogue: a series opener (Yul's star, left, with the name sitting on its right branch), then
      pieces with the caption beside the picture, sides alternating */
   .series { position: relative; width: calc(100% + 11rem + clamp(1rem, 4vw, 3rem)); aspect-ratio: 2335 / 1563; margin: 0 0 clamp(3rem, 8vw, 6rem);
+    isolation: isolate; }
+  /* the star above a pale ink-tinted band that runs the screen's width behind the faces (30-59% of the star's
+     height), so the spike pierces it; --sx / --vw (set in JS) reach from the series' left edge to the screen edges */
+  .series::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: url(img/series-star.webp) left / contain no-repeat; }
+  .series::before { content: ""; position: absolute; z-index: 0; top: 30%; bottom: 41%; left: calc(-1 * var(--sx, 0px));
+    width: var(--vw, 100%); background: #1410160f; pointer-events: none; }
+  .series > div, .series h2, .series p { z-index: 2; }
   .series:not(:first-child) { margin-top: clamp(3rem, 8vw, 6rem); }
   /* in series-star.webp: the right branch's tip at 98.3% and underside at 44.7%; the spike at 44.5%, the ornament's
      bottom at 58.9%. Name: under the branch, right-aligned to its tip. Text: right of the lower spike, under the ornament. */
@@ -305,6 +312,8 @@
         const w = Math.min(el.getBoundingClientRect().width * 0.9, (x - 8) / 0.445);
         el.style.width = w + 'px';
         el.style.marginLeft = x - 0.445 * w - el.parentElement.getBoundingClientRect().left + 'px';
+        el.style.setProperty('--sx', x - 0.445 * w + 'px');  // its left edge on screen, for the band
+        el.style.setProperty('--vw', document.documentElement.clientWidth + 'px');
         el.style.marginTop = mt - Math.min(400, (innerWidth < 600 ? 0.2 : 0.6) * w / 1.494) + 'px';  // the star reaches up over the space above: 400px on desktop, in proportion below
       });
     };
