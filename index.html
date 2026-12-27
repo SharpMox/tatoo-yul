@@ -44,16 +44,15 @@
   main.layout { max-width: none; padding-inline: 20px; display: grid; grid-template-columns: 11rem minmax(0, 1fr) 11rem;
     gap: clamp(1rem, 4vw, 3rem); align-items: start; }  /* empty third column mirrors the nav: content centred on screen */
   .pages { max-width: 1300px; width: 100%; margin-inline: auto; }  /* wide: the pictures are the content */
-  /* the menu is white in "difference" mode: black on the paper, white where it crosses the ink band */
-  .side { color: #fff; mix-blend-mode: difference;
+  /* white glow behind the whole menu (one filter, so no link's glow covers another's text); reads over the series star */
+  .side { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 14px #fff) drop-shadow(0 0 32px #fff) drop-shadow(0 0 60px #fff);
     position: sticky; z-index: 2; top: calc(var(--head-h, 0px) + 1rem); display: flex; flex-direction: column; gap: .35rem;
     font: 400 1.7rem/1.1 "Pirata One", serif; }
   .side a { color: inherit; text-decoration: none; }
   .side a[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
   .side a:not(.soon) { transition: color .2s; }
-  .side a:not(.soon):hover { color: #7aff00; }  /* the accent's inverse: shows as the accent's purple on paper */
-  .side a:focus-visible { outline: 2px solid #7aff00; outline-offset: 4px; }  /* inverse again, for the difference blend */
-  .work img:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  .side a:not(.soon):hover { color: var(--accent); }
+  .side a:focus-visible, .work img:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
   .side .soon { opacity: .35; cursor: default; }
   .side small { font: 600 .7rem "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
   .page:not(.on) { display: none; }
@@ -72,18 +71,18 @@
   /* Gallery as a catalogue: a series opener (Yul's star, left, with the name sitting on its right branch), then
      pieces with the caption beside the picture, sides alternating */
   .series { position: relative; width: calc(100% + 11rem + clamp(1rem, 4vw, 3rem)); aspect-ratio: 2335 / 1563; margin: 0 0 clamp(3rem, 8vw, 6rem);
-    isolation: isolate; container-type: inline-size; --eh: 36px; }  /* --eh: height of the band's grain edges */  /* cqw: the name scales with the star */
+    isolation: isolate; container-type: inline-size; }  /* cqw: the name scales with the star */
   /* the star above a pale ink-tinted band that runs the screen's width behind the faces (30-59% of the star's
      height), so the spike pierces it; --sx / --vw (set in JS) reach from the series' left edge to the screen edges */
   .series::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: url(img/series-star.webp) left / contain no-repeat; }
-  .series::before { content: ""; position: absolute; z-index: 0; top: calc(33% - var(--eh)); bottom: calc(39% - var(--eh)); left: calc(-1 * var(--sx, 0px));  /* solid over the faces (33-61% of the star's height, lowest chin 59.8%); the 36px grain edges sit outside */
+  .series::before { content: ""; position: absolute; z-index: 0; top: calc(33% - 36px); bottom: calc(39% - 36px); left: calc(-1 * var(--sx, 0px));  /* solid over the faces (33-61% of the star's height, lowest chin 59.8%); the 36px grain edges sit outside */
     width: var(--vw, 100%); pointer-events: none;
-    /* a break in the paper: the ribbing stops and a strip of ink runs the screen's width; its top and
+    /* a break in the paper: the ribbing stops and a strip in the ribs' own grey runs the screen's width; its top and
        bottom dissolve into the paper's grain (masks cut from the scan, tools/band_edges.py) instead of a straight cut */
-    background: var(--ink);
-    --edge: url(img/band-edge-top.png) top left / 1024px var(--eh) repeat-x, url(img/band-edge-bottom.png) bottom left / 1024px var(--eh) repeat-x,
-      linear-gradient(transparent var(--eh), #000 var(--eh) calc(100% - var(--eh)), transparent calc(100% - var(--eh)));
+    background: #eeeeee;
+    --edge: url(img/band-edge-top.png) top left / 1024px 36px repeat-x, url(img/band-edge-bottom.png) bottom left / 1024px 36px repeat-x,
+      linear-gradient(transparent 36px, #000 36px calc(100% - 36px), transparent calc(100% - 36px));
     -webkit-mask: var(--edge); mask: var(--edge); }
   .series > div, .series h2, .series p { z-index: 2; }
   .series:not(:first-child) { margin-top: clamp(3rem, 8vw, 6rem); }
@@ -91,8 +90,8 @@
      bottom at 58.9%. Name: under the branch, right-aligned to its tip. Text: right of the lower spike, under the ornament. */
   .series > div { display: contents; }
   .series h2 { position: absolute; right: 1.7%; top: calc(44.7% + .4rem); margin: 0; text-align: right;
-    font-size: 7cqw; color: #fff; }  /* white: it sits on the ink band */  /* fits between the faces' end (72%) and the branch tip */
-  .series p { position: absolute; left: calc(44.5% + 1.5rem); top: calc(61% + var(--eh) + .4rem); margin: 0; max-width: 34ch; }  /* just under the band */
+    font-size: 7cqw; }  /* fits between the faces' end (72%) and the branch tip */
+  .series p { position: absolute; left: calc(44.5% + 1.5rem); top: calc(61% + 36px + .4rem); margin: 0; max-width: 34ch; }  /* just under the band */
   .work img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); object-fit: contain; }
   .work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 4vw, 3rem); align-items: end;
     margin-bottom: clamp(3rem, 8vw, 6rem); }
@@ -113,9 +112,9 @@
   .work h3 { font: 600 .95rem/1.3 "Space Grotesk", sans-serif; text-transform: uppercase; letter-spacing: .25em; margin-bottom: .8em; }
   .work .spec { font-size: .8rem; line-height: 1.5; opacity: .7; }
   .work .cap p:not(.spec) { font-size: .9rem; max-width: 40ch; }
-  @media (max-width: 599px) { .series { width: 100%; --eh: 18px; }  /* phone: too small to split, name and text stacked right of the spike */
+  @media (max-width: 599px) { .series { width: 100%; }  /* phone: too small to split, name and text stacked right of the spike */
     .series > div { display: block; position: absolute; left: calc(44.5% + .6rem); right: 0; top: calc(58.9% + .4rem); }
-    .series h2, .series p { position: static; text-align: left; } .series h2 { font-size: 2.2rem; margin-bottom: .3em; color: var(--ink); }  /* under the band here, so ink */
+    .series h2, .series p { position: static; text-align: left; } .series h2 { font-size: 2.2rem; margin-bottom: .3em; }
     .series p { font-size: .85rem; line-height: 1.4; } }
   /* under 900px the column is too narrow for picture and caption side by side: stack them */
   @media (max-width: 899px) { .work, .work:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
